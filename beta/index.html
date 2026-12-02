@@ -18,15 +18,23 @@
 </div></header>
 
 <main class="wrap tool">
-<h1>MIDI Conductor 0.7.5 beta 5</h1>
-<p class="lead">A test version for invited testers, on DOOM OS 0.7.4. This page has the whole picture: everything 0.7.5 adds to 0.7.4, so it doesn't matter which beta you tried before. If you did, <a href="#beta5">what's new in beta 5</a> is just below. Thank you for trying it.</p>
+<h1>MIDI Conductor 0.7.5 beta 6</h1>
+<p class="lead">A test version for invited testers, on DOOM OS 0.7.4. This page has the whole picture: everything 0.7.5 adds to 0.7.4, so it doesn't matter which beta you tried before. If you did, <a href="#beta6">what's new in beta 6</a> is just below. Thank you for trying it.</p>
 <div class="warn"><p><b>Beta, experimental.</b> Modified firmware can brick your SP-404MKII. This build is tested on one unit only. Back up your SD card and projects first, and keep Roland's original 5.52 files so you can go back. Please don't share this page.</p></div>
 <div class="release">
-<div><h3>Release</h3><p><span data-release="version">0.7.5-beta5</span></p></div>
+<div><h3>Release</h3><p><span data-release="version">0.7.5-beta6</span></p></div>
 <div><h3>Roland firmware</h3><p><span data-release="firmware">5.52</span></p></div>
 <div><h3>DOOM OS</h3><p>0.7.4 (651C), built in</p></div>
-<div><h3>Released</h3><p><span data-release="released">30 November 2026</span></p></div>
+<div><h3>Released</h3><p><span data-release="released">2 December 2026</span></p></div>
 </div>
+
+<h2 id="beta6">New in beta 6</h2>
+<ul class="new">
+<li><b>HAAR, a third built-in synth: granular.</b> It plays a cloud of small grains cut from one of your pads' samples, at the notes you play. Turn a device's channel (<kbd>CTRL 3</kbd> in DEVICES) past WRAITH to <b>HAAR</b>, make a MIDI Instrument on it, and pick its sample on HAAR's <b>SOURCE</b> screen (<kbd>RECORD SETTING</kbd>, then SOURCE): press <kbd>VALUE</kbd>, hit a pad, press <kbd>VALUE</kbd> again. See <a href="#haar">HAAR</a> below.</li>
+<li><b>ROUTING: the buses as pictures.</b> On SENDS, turn <kbd>VALUE</kbd> to ALL and press it for ROUTING. Turn <kbd>VALUE</kbd> through five layouts: TYPE A, TYPE B, each with SKIP (BUS 1 and BUS 2 go past the master effects), and TYPE A NO BUS 4, where BUS 4 is passed by. In TYPE B + SKIP the MST sends go through BUS 3 only. Press <kbd>VALUE</kbd> to set the one shown; ON marks the one in force. It takes the place of beta 5's SKIP MST switch, and is saved with the project.</li>
+<li><b>Three synths, one shortcut:</b> <kbd>ROLL</kbd> + <kbd>REVERSE</kbd> moves the settings to the next synth that has a device, and <kbd>ROLL</kbd> + <kbd>REVERSE</kbd> + pad 1, 2 or 3 goes straight to GHOST, WRAITH or HAAR.</li>
+<li><b>Performance improvements.</b></li>
+</ul>
 
 <h2 id="beta5">New in beta 5</h2>
 <ul class="new">
@@ -80,7 +88,8 @@
 <h3>Synths</h3>
 <ul class="new">
 <li><b>WRAITH</b>, a second built-in synth: Mutable Instruments Plaits, one voice, with its own programs. GHOST is VCO only again (in beta 1 Plaits was GHOST's oscillator).</li>
-<li><b>Both synths are on the DEVICES channel dial</b>, past channel 16: ALL, then GHOST, then WRAITH. Nothing needs waking. <kbd>ROLL</kbd> + <kbd>REVERSE</kbd> switches the settings between them. A device turned past them and back keeps its own name and CC names.</li>
+<li><b>HAAR</b>, a third built-in synth: granular, from a pad's sample. Up to six notes and 32 grains, in stereo, with GHOST's filter, envelopes and LFO.</li>
+<li><b>All three synths are on the DEVICES channel dial</b>, past channel 16: ALL, then GHOST, WRAITH and HAAR. Nothing needs waking. <kbd>ROLL</kbd> + <kbd>REVERSE</kbd> moves the settings to the next one, and with pad 1, 2 or 3 goes straight to GHOST, WRAITH or HAAR. A device turned past them and back keeps its own name and CC names.</li>
 <li><b>MicroFreak</b> in the patcher's synth list.</li>
 </ul>
 <h3>Mixer and routing</h3>
@@ -96,7 +105,7 @@
 <li><b>CIRCLE shows where the bar is:</b> while the pattern plays, every CIRCLE page shows BAR.BEAT at the right (2.3: the pattern's second bar, its third beat), so you can pick the next chord in time for CHANGE.</li>
 <li><b>Editing a MIDI Instrument's step pitch:</b> DOOM OS's step editor (<kbd>SHIFT</kbd> + a step, then a dial) kept every pitch between C2 and C4, so a recorded synth note above or below jumped to the edge as soon as the dial moved. On a MIDI Instrument's track it now moves from where the note is, over the whole MIDI range (sample tracks keep C2 to C4, all the SP can pitch).</li>
 <li><b>A sample played from a keyboard above C4:</b> the SP's keyboard only plays C2 to C4, so a higher note was moved down an octave, onto a note that might already be held (C E G C E held going up: the top E was the held E, and silent). Up to F#4, the highest the SP can pitch a sample, notes now play and record as played.</li>
-<li><b>SKIP MST: BUS 1 and BUS 2 past the master effects:</b> on SENDS, turn <kbd>VALUE</kbd> to ALL and press it. BUS 1 and BUS 2 then skip the master effects (BUS 3 and BUS 4), and their own effects still work. A short message says which way it went, and SKIP shows on ALL's line while it's on. Each track's MST still sends that much of it into the master effects, so with the master effect on BUS 4 and BUS 3 empty, MST is a per-track send into BUS 4. Saved with the project; on the SP's own screens outside DOOM OS, the SP's Routing (TYPE A / B) is back.</li>
+<li><b>ROUTING: the buses as pictures.</b> On SENDS, turn <kbd>VALUE</kbd> to ALL and press it for ROUTING: TYPE A, TYPE B, each with SKIP, and TYPE A NO BUS 4 (BUS 4 is passed by, so its effect isn't heard). Turn <kbd>VALUE</kbd> to look, press it to set the one shown; ON marks the one in force. With SKIP, BUS 1 and BUS 2 go past the master effects (BUS 3 and BUS 4), and their own effects still work; SKIP shows on ALL's line while it's on. Each track's MST still sends that much of it into the master effects, so with the master effect on BUS 4 and BUS 3 empty, MST is a per-track send into BUS 4. Saved with the project; on the SP's own screens outside DOOM OS, the SP's Routing (TYPE A / B) is back.</li>
 <li><b>MST as a dry/wet for the master effects:</b> on a track with no bus while the SP's Dry Routing is BUS3 (UTILITY &gt; EFX SET &gt; OTHER), the track already goes through the master effects, so MST on SENDS now sets how much of it does: 127 (the default, as before) all of it, lower lets the rest skip them, 0 none. GHOST and WRAITH too. On a bus, or with Dry Routing DRY, MST is still a send: a copy into the master effects on top of the track's own sound.</li>
 <li><b>Tracks by channel:</b> a route from a device to the SP has TRACKS, a list of links from a MIDI channel to an SP track. A sequencer like a HAPAX or Pyramid can play a different track on each channel, and one channel can play several tracks at once. A device on <b>ALL</b> in DEVICES takes every channel.</li>
 </ul>
@@ -144,15 +153,28 @@
 <li>Happy with a sound? <kbd>RECORD SETTING</kbd> and <b>PERSIST PATCH CHANGES</b> makes it this project's starting sound.</li>
 </ol>
 
-<h2>5. Tracks by channel</h2>
+<h2 id="haar">5. HAAR</h2>
+<ol class="steps">
+<li><kbd>SHIFT</kbd> + <kbd>REMAIN</kbd>, open <b>DEVICES</b>, pick a device and turn its channel (<kbd>CTRL 3</kbd>) all the way up, past WRAITH, to <b>HAAR</b>.</li>
+<li>Make a MIDI Instrument on that device in DOOM OS's instrument picker.</li>
+<li><kbd>ROLL</kbd> + <kbd>REVERSE</kbd> + pad 3 moves the settings to HAAR. Press <kbd>RECORD SETTING</kbd> for its menu and open <b>SOURCE</b> (the menu starts on it while HAAR has no sample). There, press <kbd>VALUE</kbd> for PICK SOURCE, hit the pad whose sample you want (it plays), and press <kbd>VALUE</kbd> again to load it. HAAR holds four seconds of the sample; SOURCE's START dial moves that window along a longer one.</li>
+<li>Play the MIDI Instrument. The middle of the keyboard (note 60) plays the sample at its own pitch.</li>
+<li><kbd>ROLL</kbd> + <kbd>FX1</kbd> to <kbd>FX6</kbd> opens its banks: <b>GRAIN</b> (POSITION, SIZE, DENSITY, PITCH, SPRAY, SCAN) over the sample, with the grains reading it; <b>CLOUD</b> (TEXTURE, SPREAD, REVERSE, GRAINS, SCATTER, DETUNE), where each grain is a puff of mist; then FILTER, AMP EG, EG and LFO, as on GHOST.</li>
+<li>DENSITY's lower half is note values at the project's tempo, its upper half free (1 to 150 grains a second). SCAN moves the read point through the sample by itself, forwards or backwards.</li>
+</ol>
+
+<h2>6. Tracks by channel</h2>
 <ol class="steps">
 <li>In <b>DEVICES</b>, turn your sequencer's channel (<kbd>CTRL 3</kbd>) past 16 to <b>ALL</b>.</li>
 <li>In <b>ROUTES</b>, make a route from it to the SP and open it. Turn <kbd>VALUE</kbd> past PRES down to <b>TRACKS</b> and press it.</li>
 <li>Press <kbd>VALUE</kbd> on <b>+ ADD</b> for a link: <kbd>CTRL 1</kbd> sets its channel, <kbd>CTRL 3</kbd> its track. <b>OTHER CH</b> says what channels with no link do (FOLLOW, OFF or SP PADS). For a drum channel, turn the link's <kbd>CTRL 3</kbd> all the way up to <b>SP PADS</b>.</li>
 </ol>
 
-<h2>6. What to test</h2>
+<h2>7. What to test</h2>
 <ul class="new">
+<li>HAAR: picking a source, short and long samples, recording its dials, PERSIST, and changing project and back.</li>
+<li>With HAAR in the build: importing samples on the SP still works, and your devices' names are as you left them.</li>
+<li>ROUTING: each of the five layouts, with an effect on BUS 1, BUS 2 and the master effects. Please tell us how they sound on your unit.</li>
 <li>Each project's GHOST and WRAITH sounds: PERSIST, change project and back, AUTO SAVE on and off.</li>
 <li>Recording dial moves and taking them over; WRAITH's GLIDE, HARM EG, AUX EG and EG VEL.</li>
 <li>SP PADS with a drum sequencer; copying a project on the SP.</li>
@@ -169,7 +191,7 @@
 // The patch is encrypted (AES-256-GCM, key from the password with PBKDF2-SHA256): only testers with the password can
 // patch. The password is not in this page or the repository.
 (function () {
-  var ENC = "releases/0.7.5-beta5/patcher.enc?v=ae8f5f74";
+  var ENC = "releases/0.7.5-beta6/patcher.enc?v=03e1c84a";
   var f = document.getElementById("unlock"), msg = document.getElementById("pwmsg");
   var b64 = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
   f.addEventListener("submit", function (e) {
