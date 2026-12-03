@@ -18,15 +18,29 @@
 </div></header>
 
 <main class="wrap tool">
-<h1>MIDI Conductor 0.7.5 beta 6</h1>
-<p class="lead">A test version for invited testers, on DOOM OS 0.7.4. This page has the whole picture: everything 0.7.5 adds to 0.7.4, so it doesn't matter which beta you tried before. If you did, <a href="#beta6">what's new in beta 6</a> is just below. Thank you for trying it.</p>
+<h1>MIDI Conductor 0.7.5 beta 7</h1>
+<p class="lead">A test version for invited testers, on DOOM OS 0.7.4. This page has the whole picture: everything 0.7.5 adds to 0.7.4, so it doesn't matter which beta you tried before. If you did, <a href="#beta7">what's new in beta 7</a> is just below. Thank you for trying it.</p>
 <div class="warn"><p><b>Beta, experimental.</b> Modified firmware can brick your SP-404MKII. This build is tested on one unit only. Back up your SD card and projects first, and keep Roland's original 5.52 files so you can go back. Please don't share this page.</p></div>
 <div class="release">
-<div><h3>Release</h3><p><span data-release="version">0.7.5-beta6</span></p></div>
+<div><h3>Release</h3><p><span data-release="version">0.7.5-beta7</span></p></div>
 <div><h3>Roland firmware</h3><p><span data-release="firmware">5.52</span></p></div>
 <div><h3>DOOM OS</h3><p>0.7.4 (651C), built in</p></div>
-<div><h3>Released</h3><p><span data-release="released">2 December 2026</span></p></div>
+<div><h3>Released</h3><p><span data-release="released">3 December 2026</span></p></div>
 </div>
+
+<h2 id="beta7">New in beta 7</h2>
+<ul class="new">
+<li><b>ROUTING opens with <kbd>RECORD SETTING</kbd></b> on SENDS, from any column, and <kbd>RECORD SETTING</kbd> again goes back (it was <kbd>VALUE</kbd> on ALL).</li>
+<li><b>ROUTING: the input has a bus.</b> <kbd>CTRL 3</kbd> sends the SP's input (line, mic or USB) to DRY or into BUS 1 to BUS 4, or leaves it as the SP has it. It is drawn as its own line under the picture: IN FX, then its bus.</li>
+<li><b>ROUTING: every bus's effect on the SP's own screens.</b> <kbd>MARK</kbd> steps a lit box round the buses on the page and IN FX: the SP's effect keys then act on that one, BUS 3, BUS 4 and the input's effect too. <kbd>REMAIN</kbd> brings up the lit one's effect screen, to change it or play its dials.</li>
+<li><b>SENDS from anywhere:</b> <kbd>ROLL</kbd> + <kbd>HOLD</kbd> opens SENDS without going through the mixer. A muted track's name is struck through, as on the mixer.</li>
+<li><b>HAAR: DIFFUSE and DRY</b>, on a third page of its HAAR bank (<kbd>ROLL</kbd> + <kbd>FX2</kbd>, then <kbd>VALUE</kbd>). DIFFUSE smears the grains into a wash. DRY brings in the sample itself under each note as the grains go down: 0 is all grains, 127 all sample.</li>
+<li><b>HAAR: a new note sounds at once.</b> A note played over another waited for the next grain; it now has one of its own straight away. For a sharp start, turn TEXTURE down or SIZE shorter: each grain has its own fade-in.</li>
+<li><b>Copying carries MIDI FX:</b> the SP's <kbd>COPY</kbd> of a pad takes the pad's MIDI FX with it, and EXCHANGE swaps them. Copying a project on the SP now brings its MIDI FX and recorded moves too; they arrive over the first few seconds after the copy opens.</li>
+<li><b>256 CC MAP mappings</b> in a project (64 before). The ones you have are kept.</li>
+<li>TYPE A NO BUS 4 is still set after a restart (it went back to TYPE A).</li>
+<li>The SP's <kbd>VOLUME</kbd> works while ROUTING is up.</li>
+</ul>
 
 <h2 id="beta6">New in beta 6</h2>
 <ul class="new">
@@ -94,7 +108,7 @@
 </ul>
 <h3>Mixer and routing</h3>
 <ul class="new">
-<li><b>SENDS:</b> <kbd>HOLD</kbd> on DOOM OS's mixer opens the track's sends to BUS 1, BUS 2 and MASTER (<kbd>HOLD</kbd> again or <kbd>EXIT</kbd> goes back to the mixer; hold <kbd>MARK</kbd> to catch the dials, as on the other MIDI screens; with PICKUP on, a dial waits until it reaches the value and an arrow shows which way to turn). <kbd>MARK</kbd> + <kbd>RECORD</kbd> records the dials' moves into the pattern, as on the MIDI FX screens (an A beside a value that has moves; <kbd>DEL</kbd> + a dial clears them), so a send throw on one hit plays every loop. Each pattern now holds 32 recorded settings, MIDI FX and SENDS together. GHOST and WRAITH have theirs too.</li>
+<li><b>SENDS:</b> <kbd>HOLD</kbd> on DOOM OS's mixer opens the track's sends to BUS 1, BUS 2 and MASTER, and <kbd>ROLL</kbd> + <kbd>HOLD</kbd> opens them from anywhere in DOOM OS (<kbd>HOLD</kbd> again or <kbd>EXIT</kbd> goes back; a muted track's name is struck through; hold <kbd>MARK</kbd> to catch the dials, as on the other MIDI screens; with PICKUP on, a dial waits until it reaches the value and an arrow shows which way to turn). <kbd>MARK</kbd> + <kbd>RECORD</kbd> records the dials' moves into the pattern, as on the MIDI FX screens (an A beside a value that has moves; <kbd>DEL</kbd> + a dial clears them), so a send throw on one hit plays every loop. Each pattern now holds 32 recorded settings, MIDI FX and SENDS together. GHOST and WRAITH have theirs too.</li>
 <li><b>GHOST and WRAITH on DOOM OS's mixer meters:</b> their tracks' meters show the synth's level (after LEVEL and PAN), as a sample track's do.</li>
 <li><b>Chords from a sample:</b> HARMZ, CIRCLE and ARP's overlapping notes on a sample pad now sound together on the one pad (the SP's polyphonic chromatic play, let through for MIDI FX notes). Set the sample to POLY in the SP's chromatic mode (REMAIN) and DOOM OS's chromatic pads pressed together play chords too. Copies of the sample on up to 3 pads right after it (same bank) also take a note each (VOICES).</li>
 <li><b>DOOM Instruments play pitched:</b> a plain hit on a DOOM Instrument (WAVE, FM ...) or on a pad with copies is its root note, pitched, so HARMZ, ARP and RANDM's pitch work without chromatic mode.</li>
@@ -105,7 +119,8 @@
 <li><b>CIRCLE shows where the bar is:</b> while the pattern plays, every CIRCLE page shows BAR.BEAT at the right (2.3: the pattern's second bar, its third beat), so you can pick the next chord in time for CHANGE.</li>
 <li><b>Editing a MIDI Instrument's step pitch:</b> DOOM OS's step editor (<kbd>SHIFT</kbd> + a step, then a dial) kept every pitch between C2 and C4, so a recorded synth note above or below jumped to the edge as soon as the dial moved. On a MIDI Instrument's track it now moves from where the note is, over the whole MIDI range (sample tracks keep C2 to C4, all the SP can pitch).</li>
 <li><b>A sample played from a keyboard above C4:</b> the SP's keyboard only plays C2 to C4, so a higher note was moved down an octave, onto a note that might already be held (C E G C E held going up: the top E was the held E, and silent). Up to F#4, the highest the SP can pitch a sample, notes now play and record as played.</li>
-<li><b>ROUTING: the buses as pictures.</b> On SENDS, turn <kbd>VALUE</kbd> to ALL and press it for ROUTING: TYPE A, TYPE B, each with SKIP, and TYPE A NO BUS 4 (BUS 4 is passed by, so its effect isn't heard). Turn <kbd>VALUE</kbd> to look, press it to set the one shown; ON marks the one in force. With SKIP, BUS 1 and BUS 2 go past the master effects (BUS 3 and BUS 4), and their own effects still work; SKIP shows on ALL's line while it's on. Each track's MST still sends that much of it into the master effects, so with the master effect on BUS 4 and BUS 3 empty, MST is a per-track send into BUS 4. Saved with the project; on the SP's own screens outside DOOM OS, the SP's Routing (TYPE A / B) is back.</li>
+<li><b>ROUTING: the buses as pictures.</b> On SENDS, press <kbd>RECORD SETTING</kbd> for ROUTING (again goes back): TYPE A, TYPE B, each with SKIP, and TYPE A NO BUS 4 (BUS 4 is passed by, so its effect isn't heard). Turn <kbd>VALUE</kbd> to look, press it to set the one shown; ON marks the one in force. With SKIP, BUS 1 and BUS 2 go past the master effects (BUS 3 and BUS 4), and their own effects still work; SKIP shows on ALL's line while it's on. Each track's MST still sends that much of it into the master effects, so with the master effect on BUS 4 and BUS 3 empty, MST is a per-track send into BUS 4. Saved with the project; on the SP's own screens outside DOOM OS, the SP's Routing (TYPE A / B) is back.</li>
+<li><b>ROUTING: the input and the effects.</b> <kbd>CTRL 3</kbd> sends the SP's input to DRY or into BUS 1 to BUS 4 (or leaves it as the SP has it); it is drawn as its own line, IN FX then its bus. <kbd>MARK</kbd> steps a lit box round the buses and IN FX: the SP's effect keys act on the lit one, and <kbd>REMAIN</kbd> brings up its effect on the SP's own screen. The input's effect starts on bypass after a restart, as on the SP itself.</li>
 <li><b>MST as a dry/wet for the master effects:</b> on a track with no bus while the SP's Dry Routing is BUS3 (UTILITY &gt; EFX SET &gt; OTHER), the track already goes through the master effects, so MST on SENDS now sets how much of it does: 127 (the default, as before) all of it, lower lets the rest skip them, 0 none. GHOST and WRAITH too. On a bus, or with Dry Routing DRY, MST is still a send: a copy into the master effects on top of the track's own sound.</li>
 <li><b>Tracks by channel:</b> a route from a device to the SP has TRACKS, a list of links from a MIDI channel to an SP track. A sequencer like a HAPAX or Pyramid can play a different track on each channel, and one channel can play several tracks at once. A device on <b>ALL</b> in DEVICES takes every channel.</li>
 </ul>
@@ -159,7 +174,7 @@
 <li>Make a MIDI Instrument on that device in DOOM OS's instrument picker.</li>
 <li><kbd>ROLL</kbd> + <kbd>REVERSE</kbd> + pad 3 moves the settings to HAAR. Press <kbd>RECORD SETTING</kbd> for its menu and open <b>SOURCE</b> (the menu starts on it while HAAR has no sample). There, press <kbd>VALUE</kbd> for PICK SOURCE, hit the pad whose sample you want (it plays), and press <kbd>VALUE</kbd> again to load it. HAAR holds four seconds of the sample; SOURCE's START dial moves that window along a longer one.</li>
 <li>Play the MIDI Instrument. The middle of the keyboard (note 60) plays the sample at its own pitch.</li>
-<li><kbd>ROLL</kbd> + <kbd>FX1</kbd> to <kbd>FX6</kbd> opens its banks: <b>GRAIN</b> (POSITION, SIZE, DENSITY, PITCH, SPRAY, SCAN) over the sample, with the grains reading it; <b>CLOUD</b> (TEXTURE, SPREAD, REVERSE, GRAINS, SCATTER, DETUNE), where each grain is a puff of mist; then FILTER, AMP EG, EG and LFO, as on GHOST.</li>
+<li><kbd>ROLL</kbd> + <kbd>FX1</kbd> to <kbd>FX6</kbd> opens its banks: <b>GRAIN</b> (POSITION, SIZE, DENSITY, PITCH, SPRAY, SCAN) over the sample, with the grains reading it; a second titled just <b>HAAR</b> (TEXTURE, SPREAD, REVERSE, GRAINS, SCATTER, DETUNE, and on its third page DIFFUSE and DRY), where each grain is a puff of mist; then FILTER, AMP EG, EG and LFO, as on GHOST.</li>
 <li>DENSITY's lower half is note values at the project's tempo, its upper half free (1 to 150 grains a second). SCAN moves the read point through the sample by itself, forwards or backwards.</li>
 </ol>
 
@@ -174,7 +189,9 @@
 <ul class="new">
 <li>HAAR: picking a source, short and long samples, recording its dials, PERSIST, and changing project and back.</li>
 <li>With HAAR in the build: importing samples on the SP still works, and your devices' names are as you left them.</li>
-<li>ROUTING: each of the five layouts, with an effect on BUS 1, BUS 2 and the master effects. Please tell us how they sound on your unit.</li>
+<li>ROUTING: each of the five layouts, with an effect on BUS 1, BUS 2 and the master effects; the input into each bus; <kbd>MARK</kbd> and <kbd>REMAIN</kbd> for each bus's effect. Please tell us how they sound on your unit.</li>
+<li>Copying a pad with MIDI FX, and copying a project on the SP: its MIDI FX, recorded moves and CC MAP should all be in the copy.</li>
+<li>HAAR's DIFFUSE and DRY, and playing notes over each other.</li>
 <li>Each project's GHOST and WRAITH sounds: PERSIST, change project and back, AUTO SAVE on and off.</li>
 <li>Recording dial moves and taking them over; WRAITH's GLIDE, HARM EG, AUX EG and EG VEL.</li>
 <li>SP PADS with a drum sequencer; copying a project on the SP.</li>
@@ -191,7 +208,7 @@
 // The patch is encrypted (AES-256-GCM, key from the password with PBKDF2-SHA256): only testers with the password can
 // patch. The password is not in this page or the repository.
 (function () {
-  var ENC = "releases/0.7.5-beta6/patcher.enc?v=03e1c84a";
+  var ENC = "releases/0.7.5-beta7/patcher.enc?v=c6b2a4ff";
   var f = document.getElementById("unlock"), msg = document.getElementById("pwmsg");
   var b64 = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
   f.addEventListener("submit", function (e) {
