@@ -137,8 +137,10 @@
 <h2 id="get">1. Patch</h2>
 <p>Drop <code>SP404MKII_APP1.bin</code> from Roland's 5.52 update below: Roland's own file, not a DOOM OS one or an earlier MIDI Conductor. It runs in your browser and nothing is uploaded. Enter the beta password first. Your synths' <code>DEVICES.CSV</code> is made on the <a href="../patcher.html#devices">patcher page</a> as before.</p>
 <form id="unlock" class="have" autocomplete="off">
+<div id="pwrow" class="have" style="margin:0;padding:0;border:0;background:none">
 <label for="pw"><b>Beta password</b> (you'll have it from the invite)</label>
 <div class="row"><input id="pw" type="password" autocapitalize="off" spellcheck="false" style="flex:1;min-width:0;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--fg)"><button class="btn" type="submit">Unlock</button></div>
+</div>
 <label for="ver"><b>Which beta</b> (the latest unless you need to go back)</label>
 <select id="ver" style="font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--fg)">
 <option value="7" selected>Beta 7, 3 December (latest)</option>
@@ -153,7 +155,7 @@
 </form>
 <div id="patcher"></div>
 <p>Install it the same way as DOOM OS (<a href="https://klangfeldlabs.com/doom-os/manual/">DOOM OS manual</a>). <kbd>SHIFT</kbd> + <kbd>REMAIN</kbd> shows the beta's number on the MIDI SETTINGS title bar (<b>V0.7.5 B7</b> for beta 7). To go back, patch 0.7.4 from the <a href="../patcher.html">patcher</a>.</p>
-<p><b>An earlier beta:</b> every beta so far can still be patched: pick it under the password before you unlock (the same password opens them all), and reload the page to pick another. The page describes the latest one. Things set up with a later beta's new features are not all read by an earlier beta.</p>
+<p><b>An earlier beta:</b> every beta so far can still be patched: pick it under the password, before or after you unlock (the same password opens them all). The page describes the latest one. Things set up with a later beta's new features are not all read by an earlier beta.</p>
 <p><b>Coming from beta 1:</b> GHOST no longer has OSC PLAITS, so a GHOST patch set to PLAITS plays its VCOs. For Plaits, put a device on WRAITH.</p>
 
 <h2>2. CIRCLE</h2>
@@ -223,11 +225,10 @@
   var BETAS = { 7: "c6b2a4ff", 6: "03e1c84a", 5: "ae8f5f74", 4: "4afe4e4a", 3: "1966299d", 2: "b101ef71", 1: "a866ff98" };
   var f = document.getElementById("unlock"), msg = document.getElementById("pwmsg");
   var b64 = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
-  f.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var pw = document.getElementById("pw").value;
-    if (!pw) return;
-    var n = document.getElementById("ver").value;
+  var ver = document.getElementById("ver"), pwrow = document.getElementById("pwrow"), opened = null;
+  // the chosen beta's patch, unlocked with the password and put in the page's #patcher (in place of one already there)
+  function load(pw) {
+    var n = ver.value;
     if (!BETAS[n]) return;
     var ENC = "releases/0.7.5-beta" + n + "/patcher.enc?v=" + BETAS[n];
     msg.textContent = "Unlocking ...";
@@ -242,14 +243,22 @@
           .catch(function () { throw new Error("That password isn't right."); });
       })
       .then(function (plain) {
+        document.getElementById("patcher").innerHTML = "";
         var s = document.createElement("script");
         s.src = URL.createObjectURL(new Blob([plain], { type: "text/javascript" }));
         document.body.appendChild(s);
-        f.hidden = true;
+        opened = pw;                       // (kept in this page's memory only, for picking another beta)
+        pwrow.hidden = true;               // the password is done with; the picker stays
         msg.textContent = "";
       })
       .catch(function (err) { msg.textContent = err.message; });
+  }
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var pw = opened || document.getElementById("pw").value;
+    if (pw) load(pw);
   });
+  ver.addEventListener("change", function () { if (opened) load(opened); });
 })();
 </script>
 </body></html>
