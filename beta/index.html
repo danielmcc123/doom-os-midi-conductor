@@ -18,15 +18,29 @@
 </div></header>
 
 <main class="wrap tool">
-<h1>MIDI Conductor 0.7.5 beta 7</h1>
-<p class="lead">A test version for invited testers, on DOOM OS 0.7.4. This page has the whole picture: everything 0.7.5 adds to 0.7.4, so it doesn't matter which beta you tried before. If you did, <a href="#beta7">what's new in beta 7</a> is just below. Thank you for trying it.</p>
+<h1>MIDI Conductor 0.7.5 beta 8</h1>
+<p class="lead">A test version for invited testers, on DOOM OS 0.7.4. This page has the whole picture: everything 0.7.5 adds to 0.7.4, so it doesn't matter which beta you tried before. If you did, <a href="#beta8">what's new in beta 8</a> is just below. Thank you for trying it.</p>
 <div class="warn"><p><b>Beta, experimental.</b> Modified firmware can brick your SP-404MKII. This build is tested on one unit only. Back up your SD card and projects first, and keep Roland's original 5.52 files so you can go back. Please don't share this page.</p></div>
 <div class="release">
-<div><h3>Release</h3><p><span data-release="version">0.7.5-beta7</span></p></div>
+<div><h3>Release</h3><p><span data-release="version">0.7.5-beta8</span></p></div>
 <div><h3>Roland firmware</h3><p><span data-release="firmware">5.52</span></p></div>
 <div><h3>DOOM OS</h3><p>0.7.4 (651C), built in</p></div>
-<div><h3>Released</h3><p><span data-release="released">3 December 2026</span></p></div>
+<div><h3>Released</h3><p><span data-release="released">8 December 2026</span></p></div>
 </div>
+
+<h2 id="beta8">New in beta 8</h2>
+<ul class="new">
+<li><b>Quicker screens while a busy pattern plays.</b> SENDS no longer costs anything for tracks that send nothing, and GHOST and WRAITH skip their filter when it is wide open.</li>
+<li><b>CIRCLE, Harmonize and ARP on a sample pad no longer drag.</b> Their notes are started by the SP's own sample task, so a chord's notes start together and the screens and the sequencer keep up.</li>
+<li><b>Chords on several sample pads at once are heavy.</b> Every note of a chord on a sample pad is one of the SP's own voices, so a few sample tracks playing CIRCLE or Harmonize chords together can still slow the screens. If they do, play fewer notes (a smaller TYPE or VOICE), or bounce the part: resample the chords to a pad on the SP and play that pad in their place.</li>
+<li><b>WRAITH has QUALITY</b> (SETUP, <kbd>CTRL 2</kbd>): FULL, or ECO, which costs about a quarter less of the processor for a slightly softer top end. Try ECO if the screens slow down with all three synths playing.</li>
+<li><b>AUTO SAVE starts on</b> for GHOST, WRAITH and HAAR: a synth's sound stays with its project as you change it. The first start with this beta switches it on for all three; switch it off in SETUP (<kbd>CTRL 3</kbd>) if you would rather a project always opened on its starting sound.</li>
+<li><b>HAAR's source stays with the project</b> whatever AUTO SAVE says (it came back unset after a change of project), and <b>PICK SOURCE lights the pads:</b> pads that hold a sample glow, HAAR's source is blue, the pad you pressed white.</li>
+<li><b>A new route to the SP starts with NOTES and CC on.</b> With CC off, the SP gets none of that device's CCs, the ones for its own bus effects included (CC 16 to 18 and 80 to 82 on channels 1 to 5). If a controller stopped moving the SP's effects once its channel had a route, switch CC on in that route.</li>
+<li><b>CIRCLE:</b> when the chord changes, notes that are in both chords keep sounding.</li>
+<li>A MIDI Instrument no longer drops off its pad (the pad turning green and its synth silent) after a moment's bad reading of the pad.</li>
+<li>ROUTING: <kbd>MARK</kbd>'s bus is the page's alone. The SP's effect keys and dials no longer stay on BUS 3, BUS 4 or IN FX after the page shuts, on every screen and in every project.</li>
+</ul>
 
 <h2 id="beta7">New in beta 7</h2>
 <ul class="new">
@@ -143,7 +157,8 @@
 </div>
 <label for="ver"><b>Which beta</b> (the latest unless you need to go back)</label>
 <select id="ver" style="font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--fg)">
-<option value="7" selected>Beta 7, 3 December (latest)</option>
+<option value="8" selected>Beta 8, 8 December (latest)</option>
+<option value="7">Beta 7, 3 December</option>
 <option value="6">Beta 6, 2 December</option>
 <option value="5">Beta 5, 30 November</option>
 <option value="4">Beta 4, 28 November</option>
@@ -200,6 +215,9 @@
 
 <h2>7. What to test</h2>
 <ul class="new">
+<li>A busy project with the synths, CIRCLE or Harmonize on a sample pad and SENDS: do the screens keep up? WRAITH on QUALITY ECO against FULL.</li>
+<li>A controller's CCs for the SP's bus effects, on a channel that also has a route to the SP.</li>
+<li>HAAR's source after a change of project and back; AUTO SAVE on (as it now starts) and off.</li>
 <li>HAAR: picking a source, short and long samples, recording its dials, PERSIST, and changing project and back.</li>
 <li>With HAAR in the build: importing samples on the SP still works, and your devices' names are as you left them.</li>
 <li>ROUTING: each of the five layouts, with an effect on BUS 1, BUS 2 and the master effects; the input into each bus; <kbd>MARK</kbd> and <kbd>REMAIN</kbd> for each bus's effect. Please tell us how they sound on your unit.</li>
@@ -222,7 +240,7 @@
 // patch. The password is not in this page or the repository.
 (function () {
   // every beta's patch is kept; the ?v= is the first 8 of the file's sha256 (so a browser drops a cached copy)
-  var BETAS = { 7: "c6b2a4ff", 6: "03e1c84a", 5: "ae8f5f74", 4: "4afe4e4a", 3: "1966299d", 2: "b101ef71", 1: "a866ff98" };
+  var BETAS = { 8: "a4bceded", 7: "c6b2a4ff", 6: "03e1c84a", 5: "ae8f5f74", 4: "4afe4e4a", 3: "1966299d", 2: "b101ef71", 1: "a866ff98" };
   var f = document.getElementById("unlock"), msg = document.getElementById("pwmsg");
   var b64 = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
   var ver = document.getElementById("ver"), pwrow = document.getElementById("pwrow"), opened = null;
