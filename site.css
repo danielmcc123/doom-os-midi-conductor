@@ -144,7 +144,7 @@ footer a{color:var(--fg)}
 
 /* manual: contents rail + reading column */
 .doc{display:grid;grid-template-columns:220px minmax(0,var(--read));gap:72px;padding-block:64px 96px}
-.doc .rail{position:sticky;top:96px;align-self:start;font-size:14px}
+.doc .rail{position:sticky;top:96px;align-self:start;font-size:14px;max-height:calc(100vh - 112px);max-height:calc(100dvh - 112px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-bottom:8px}
 .doc .rail p{color:var(--dim);margin-bottom:10px;font-weight:600}
 .doc .rail ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;border-left:1px solid var(--line)}
 .doc .rail a{display:block;padding:5px 0 5px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--dim);text-decoration:none}
@@ -159,7 +159,7 @@ footer a{color:var(--fg)}
 .doc main li{margin:8px 0}
 .doc main li::marker{color:var(--acc)}
 @media(max-width:960px){.doc{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:40px 72px}
-  .doc .rail{position:static}.doc .rail ol{display:flex;flex-wrap:wrap;border:0;gap:8px}
+  .doc .rail{position:static;max-height:none;overflow:visible}.doc .rail ol{display:flex;flex-wrap:wrap;border:0;gap:8px}
   .doc .rail a{border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:0}}
 
 /* quick start in the manual */
