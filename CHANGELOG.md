@@ -1,5 +1,75 @@
 # Changelog
 
+## 0.7.5 (10 December 2026)
+
+Built on **DOOM OS 0.7.4 (build 651C)** for Roland firmware 5.52, like 0.7.4. Two more synths inside the SP, chords in a key
+across the whole project, sends and bus routing for every track, and a sequencer that can play a track per MIDI channel.
+
+### New
+- **WRAITH, a second built-in synth:** Mutable Instruments' Plaits, 24 engines behind one set of dials, with GHOST's filter,
+  envelopes and LFO, its own programs, and a QUALITY setting (FULL or ECO) to save processor.
+- **HAAR, a third built-in synth:** granular. It plays a cloud of grains cut from one of your pads' samples, in stereo, up to
+  six notes and 32 grains, with DIFFUSE and DRY. PICK SOURCE lights the pads that hold a sample.
+- **The synths are on the DEVICES channel dial**, past channel 16: ALL, then GHOST, WRAITH and HAAR. Nothing needs waking.
+  ROLL + REVERSE moves the settings screens to the next synth, and with pad 1, 2 or 3 goes straight to one.
+- **Each project keeps its own synth sounds, pattern by pattern.** AUTO SAVE (SETUP), on to begin with, keeps a sound with its pattern as you
+  change it; with it off, PERSIST PATCH CHANGES sets the pattern's starting sound.
+- **CIRCLE, a new MIDI FX:** every note becomes a chord from a key, with one chord for the whole project, so a bass, a pad and
+  an arp follow the same change. Chords and types from the pads, nine voicings, strum, 14 scales and a FREE mode,
+  progressions (eight a project, 16 chords each), negative harmony, and a chord viewer on the circle of fifths.
+- **STEPS, a new MIDI FX:** a step sequencer for one value, a synth's CC or a setting of another slot, with GLIDE.
+- **SENDS:** every track, and each built-in synth, can send to BUS 1, BUS 2 and BUS 3 (the master effects). HOLD on DOOM OS's mixer
+  opens it, or ROLL + HOLD from anywhere. ALL sets a master level for each send. The dials record into the pattern.
+- **ROUTING:** RECORD SETTING on SENDS, or ROLL + RECORD SETTING from anywhere, draws how the buses are chained and lets you change it: TYPE A, TYPE B, each with
+  SKIP (BUS 1 and BUS 2 go past the master effects), and TYPE A NO BUS 4. The SP's input can go into any bus, and MARK and
+  REMAIN bring up each bus's effect on the SP's own screens.
+- **Tracks by channel:** a route to the SP has TRACKS, links from a MIDI channel to a track, so a multi-channel sequencer or
+  several keyboards each play their own track. A device can be on ALL channels. SP PADS sends a channel's notes to the SP's
+  pads by note number, for drum sequencers.
+- **Chords from a sample:** the notes Harmonize, CIRCLE and Arp add on a chromatic sample pad sound together on the one pad.
+  DOOM OS instruments play pitched without chromatic mode.
+- **From a controller:** a CC can be mapped to a track's sends and to ALL's, and a CC mapped to LEVEL, PAN, BUS, EQ or a send
+  picks up the value before it takes over. A project holds 256 CC MAP mappings (64 before).
+- **Copying carries the MIDI setup:** copying a project on the SP brings its devices, routes, MIDI FX, recorded moves and
+  synth sounds; COPY of a pad takes the pad's MIDI FX, and EXCHANGE swaps them.
+- **SCALE:** SNAP MAP (the white keys play the scale in order), and the whole-tone and gypsy scales.
+- **SHIFT + VALUE** moves through a track's MIDI FX slots, and on the CHAIN page through the pattern's tracks.
+- **MicroFreak** in the patcher's synth list.
+- **Master effects per project:** the effects on BUS 3 and BUS 4, and their dial values, are saved with each project and
+  come back when you load it. On a stock SP they are one setting for every project.
+- **NEW PAD setting** in the DOOM OS settings tab, under MIDI CONDUCTOR: the bus a pad starts on when it gets a sample.
+  **DRY** (the default) puts it on no bus; **BUS 1** is the SP's own behaviour.
+- **Each pattern has its own MIDI FX and synth sounds.** Change an Arp or a synth's filter in one
+  pattern and the others stay as they were. A pattern takes over what the one before it had the first time you go to it;
+  projects from before play as they did.
+
+### Changed
+- **Recording dial moves:** a dial with nothing recorded records one pass of the pattern from your first turn, then plays
+  back. Recording stays on: turn a dial that has moves to take it over while you turn. MARK + REC ends it.
+- **SHIFT + DEL removes a MIDI FX.** A tap on DEL alone no longer does; on STEPS and progressions it deletes a step.
+- **A new route to the SP starts with NOTES and CC on.** With CC off, the SP gets none of that device's CCs, the ones for its
+  own bus effects included.
+- **Screens keep up better while a busy pattern plays:** tracks that send nothing cost nothing, a sample's MIDI FX notes are
+  started by the SP's own sample task, and the synths skip a wide-open filter. Chords on several sample pads at once are
+  still heavy, as every note is one of the SP's voices: play fewer notes or resample the part to a pad.
+- GHOST plays up to six notes. Its bus is set on DOOM OS's mixer, and its tracks show on the mixer's meters.
+- A MIDI Instrument's LEVEL and PAN on DOOM OS's mixer go to its synth as CC 7 and CC 10 (a device's MIXER setting).
+- CIRCLE keeps the notes two chords share sounding through a change.
+- The SP's VOLUME works while our screens are up.
+- **MIDI Controls is now called MIDI Performance Banks.** Nothing else about it changes: SHIFT + FX1..FX6, six banks of
+  CTRL dials that send CC.
+
+### Fixed
+- Recording a keyboard onto a MIDI Instrument's track keeps every note as played, across the whole MIDI range, and DOOM OS's
+  step editor reaches that range too.
+- A sample played from a keyboard above C4 sounds, up to F#4, and records as played.
+- A MIDI Instrument no longer drops off its pad after a moment's bad reading of the pad.
+- An arp no longer keeps playing after you let go when two keys make the same notes.
+- A note repeated on the next step is no longer cut short by the first one's note-off.
+- Deleting a MIDI Instrument removes its MIDI FX too.
+- A new project with nothing set on the MIDI side no longer comes up after a restart with another project's MIDI
+  Instruments on its pads.
+
 ## 0.7.4 (16 November 2026)
 
 Built on **DOOM OS 0.7.4 (build 651C)** for Roland firmware 5.52. MIDI Instruments now go with their pad when you COPY or
@@ -127,8 +197,8 @@ new device screens and a setup that belongs to each project.
 - **Synths aren't built into the firmware any more.** Pick them on the patcher page, download `DEVICES.CSV` and import it
   on the SP. Change them at any time without patching again.
 - Recording dial moves is now **MARK + REC** (SHIFT + VALUE goes back to DOOM OS). Holding **MARK** catches a dial on
-  MIDI Controls, GHOST and MIDI FX.
-- Setting a CTRL's synth and control on the MIDI Controls page is **RECORD SETTING** (MARK is catch).
+  MIDI Performance Banks, GHOST and MIDI FX.
+- Setting a CTRL's synth and control on the MIDI Performance Banks page is **RECORD SETTING** (MARK is catch).
 - MIDI SETTINGS (SHIFT + REMAIN) has DEVICES, ROUTES and PATTERN. Pads are set up as MIDI Instruments instead.
 - Device pickers leave out devices with no channel and input-only devices.
 

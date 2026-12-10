@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MIDI Conductor</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="description" content="Play, sequence and tweak your synths from the SP-404MKII. An add-on for DOOM OS.">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml"><link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3"><meta name="description" content="Play, sequence and tweak your synths from the SP-404MKII. An add-on for DOOM OS.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="site.css?v=449e32e3">
+<link rel="stylesheet" href="site.css?v=4bee8261">
 </head><body>
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i></span>MIDI Conductor <small>for SP-404MKII</small></a>
@@ -13,14 +13,21 @@
 </div></header>
 
 <main>
+<section class="vortex">
+<canvas id="vx" role="img" aria-label="Looking down a turning tunnel whose walls are a piano roll: MIDI notes stream towards you and light up as they pass."></canvas>
+<div class="plate">
+<h1>MIDI</h1><div class="sub" id="sub">Conductor</div>
+<p>Conduct your whole rig from the <span style="white-space:nowrap">SP-404MKII</span>.</p>
+<div class="row"><a class="cta" href="patcher.html">Patch your firmware</a><a class="cta alt" href="manual.html#quick">Quick start</a></div>
+</div>
+</section>
+
 <div class="wrap hero">
 <div class="intro">
-<h1>Conduct your whole rig from the SP-404MKII</h1>
 <p class="lead">Play, sequence and tweak your synths straight from the SP. Pads play notes, CTRL dials send CC, and patterns drive every synth on its own channel. No computer needed.</p>
-<div class="row"><a class="cta" href="patcher.html">Patch your firmware</a><a class="cta alt" href="manual.html#quick">Quick start</a></div>
-<p class="fine"><b>MIDI Conductor 0.7.4</b> moves to DOOM OS 0.7.4, and COPY and EXCHANGE now take a MIDI Instrument with its pad. <a href="changelog.html">See what's new</a>.<br>Free to use, for Roland firmware 5.52 (DOOM OS is built in).</p>
+<p class="fine"><b>MIDI Conductor 0.7.5</b> adds two more synths inside the SP, CIRCLE's chords in a key, sends and bus routing for every track, and a track per MIDI channel. <a href="changelog.html">See what's new</a>.<br>Free to use, for Roland firmware 5.52 (DOOM OS is built in).</p>
 </div>
-<figure class="screen glow"><img src="images/midi-page-1.png" width="804" height="420" alt="The SP's MIDI page: CTRL 1 to 3 with their values, the synth each one plays and the control it moves, by name"></figure>
+<figure class="screen"><img src="images/midi-page-1.png" width="804" height="420" alt="The SP's MIDI page: CTRL 1 to 3 with their values, the synth each one plays and the control it moves, by name"></figure>
 </div>
 
 <section class="band"><div class="wrap">
@@ -36,7 +43,7 @@
 
 <div class="feature flip">
 <div class="text"><h3>36 dials of CC</h3>
-<p>Turn on MIDI Controls and the CTRL dials send CC instead of moving the effect. Six banks of six, each dial set to any control on any synth.</p>
+<p>Turn on MIDI Performance Banks and the CTRL dials send CC instead of moving the effect. Six banks of six, each dial set to any control on any synth.</p>
 <ul><li><kbd>SHIFT</kbd> + <kbd>FX1</kbd>..<kbd>FX6</kbd> picks the bank</li><li><kbd>RECORD SETTING</kbd> sets a dial's synth and control</li></ul></div>
 <figure><div class="screen"><img src="images/midi-edit.png" width="804" height="420" alt="Edit mode on the MIDI page with CTRL 2 selected" loading="lazy"></div><figcaption>Setting CTRL 2's synth and control.</figcaption></figure>
 </div>
@@ -51,31 +58,52 @@
 <div class="feature flip">
 <div class="text"><h3>MIDI FX</h3>
 <p>Six slots on every track turn a note into a chord, a rhythm, an echo or a line that stays in key, and move a synth's controls in time with the music. They work on samples and DOOM OS's instruments too.</p>
-<ul><li>Harmonize, Echo, Scale, Chance, Randomize, Dispatch, Euclid, Loop Stretch, LFO, ENV, Time Elastic</li><li>Layer Euclids into polyrhythms from one key</li><li><kbd>PITCH/SPEED</kbd> + <kbd>FX1</kbd>..<kbd>FX6</kbd> opens a slot</li></ul></div>
+<ul><li>Harmonize, Echo, Scale, Chance, Randomize, Dispatch, Euclid, Loop Stretch, Arp, Swing, LFO, ENV, Time Elastic, Duck, CIRCLE and STEPS</li><li>Layer Euclids into polyrhythms from one key</li><li><kbd>PITCH/SPEED</kbd> + <kbd>FX1</kbd>..<kbd>FX6</kbd> opens a slot</li></ul></div>
 <figure><div class="screen"><img src="images/fx-chain-page.png" width="804" height="420" alt="The CHAIN page: two Euclids, an Echo switched off and an LFO in the six slots" loading="lazy"></div><figcaption>A track's chain of MIDI FX.</figcaption></figure>
 </div>
 
 <div class="feature">
+<div class="text"><h3>Chords in a key, across the whole project</h3>
+<p>CIRCLE turns every note into a chord from a key. There is one chord for the whole project, so a bass, a pad and an arp on different tracks all follow the same change, and a change lands on the bar.</p>
+<ul><li>Pick chords and their types from the pads</li><li>Progressions, voicings, strum and negative harmony</li><li>A chord viewer on the circle of fifths</li></ul></div>
+<figure><div class="screen"><img src="images/fx-circle.png" width="804" height="420" alt="CIRCLE: the chord wheel on VI, A MIN7 in C major" loading="lazy"></div><figcaption>CIRCLE: one chord for every track.</figcaption></figure>
+</div>
+
+<div class="feature flip">
+<div class="text"><h3>Three synths inside the SP</h3>
+<p>No synth to hand? GHOST is a two-oscillator synth, WRAITH is Mutable Instruments' Plaits, and HAAR turns one of your samples into a cloud of grains. They play from pads, patterns, keyboards and MIDI FX like any other synth, through DOOM OS's mixer.</p>
+<ul><li><kbd>ROLL</kbd> + <kbd>FX1</kbd>..<kbd>FX6</kbd> opens a synth's settings</li><li>Each project keeps its own sounds</li><li>Record their dials into the pattern</li></ul></div>
+<figure><div class="screen"><img src="images/haar-cloud.png" width="804" height="420" alt="HAAR: grains drawn as puffs of mist between left and right" loading="lazy"></div><figcaption>HAAR: each grain a puff of mist.</figcaption></figure>
+</div>
+
+<div class="feature">
+<div class="text"><h3>Sends and bus routing</h3>
+<p>Every track gets a send to BUS 1, BUS 2 and the master effects, on top of where it already plays, like the aux sends on a mixing desk. ROUTING draws how the buses are chained and lets you change it.</p>
+<ul><li><kbd>HOLD</kbd> on DOOM OS's mixer opens SENDS</li><li>Record a send throw into the pattern</li><li>Send the SP's input into any bus</li></ul></div>
+<figure><div class="screen"><img src="images/routing.png" width="804" height="420" alt="ROUTING: BUS 1 to BUS 4 in a row, with the input below" loading="lazy"></div><figcaption>ROUTING: the buses as a picture.</figcaption></figure>
+</div>
+
+<div class="feature flip">
 <div class="text"><h3>Speaks your synths' language</h3>
 <p>Pick your synths on the <a href="patcher.html#devices">patcher page</a> and load the <code>DEVICES.CSV</code> it makes: the SP knows their controls by name. Pick <code>CUTOFF</code>, not CC 43.</p>
 <ul><li>Korg Minilogue, MS2000 and NTS-1, and volcas</li><li>Behringer Grind and TD-3-MO, Roland S-1</li><li>Novation Bass Station II, Yamaha MODX M</li><li>Elektron Digitone II and Octatrack, Audiothingies MicroMonsta 2</li><li>Or load your own list</li></ul></div>
 <figure><img src="images/cc-picker.png" alt="The patcher's synth list with four synths added" loading="lazy" class="shotimg"><figcaption>Choosing synths for DEVICES.CSV.</figcaption></figure>
 </div>
 
-<div class="feature flip">
+<div class="feature">
 <div class="text"><h3>Route synth to synth</h3>
 <p>Play one synth's keys and another plays along. Map one synth's dials onto another's controls, or onto the SP's mixer, EQ and MIDI FX. The SP sits in the middle, so a single keyboard can drive the whole rig.</p>
 <ul><li>Notes, CC, pitch bend and aftertouch, each on or off per route</li><li>Turn a dial to map it, with a range for each mapping</li></ul></div>
 <figure><div class="screen"><img src="images/ccmap-synth.png" alt="The CC MAP: a synth's dials mapped to another synth's controls, each with a range" width="804" height="420" loading="lazy"></div><figcaption>The CC MAP.</figcaption></figure>
 </div>
 
-<div class="feature">
+<div class="feature flip">
 <div class="text"><h3>Play and record samples from a keyboard</h3>
-<p>Route a keyboard to the SP and it plays the pad of the track DOOM OS is on, pitched like the SP's own keyboard. In record mode the notes are recorded too, with their pitch and velocity.</p></div>
+<p>Route a keyboard to the SP and it plays the pad of the track DOOM OS is on, pitched like the SP's own keyboard. In record mode the notes are recorded too, with their pitch and velocity. With tracks by channel, a multi-channel sequencer or several keyboards each play a track of their own.</p></div>
 <figure><div class="screen"><img src="images/learn-route.png" width="804" height="420" alt="Route MINILOG to NTS-1 with CC and BEND on and two CC map pairs" loading="lazy"></div><figcaption>Setting up a route.</figcaption></figure>
 </div>
 
-<div class="feature flip">
+<div class="feature">
 <div class="text"><h3>Set up on the unit</h3>
 <p><kbd>SHIFT</kbd> + <kbd>REMAIN</kbd> opens MIDI SETTINGS: your synths, your routes, your recorded moves. Every screen has a help line, and each project keeps its own setup.</p></div>
 <figure><div class="screen"><img src="images/menu-07.png?v=074" width="804" height="420" alt="The MIDI SETTINGS menu: DEVICES, ROUTES and PATTERN, with the version on its title bar" loading="lazy"></div><figcaption>The MIDI SETTINGS menu.</figcaption></figure>
@@ -88,9 +116,10 @@
 <dl class="specs">
 <div><dt>36</dt><dd>CTRL dials in six banks</dd></div>
 <div><dt>7</dt><dd>synths, each on its own channel</dd></div>
-<div><dt>11</dt><dd>MIDI FX, six slots on every track</dd></div>
+<div><dt>16</dt><dd>MIDI FX, six slots on every track</dd></div>
 <div><dt>160</dt><dd>patterns, each with its own dial moves</dd></div>
-<div><dt>64</dt><dd>dial-to-control pairs between synths</dd></div>
+<div><dt>256</dt><dd>dial-to-control pairs in a project</dd></div>
+<div><dt>3</dt><dd>synths built in: GHOST, WRAITH and HAAR</dd></div>
 <div><dt>250</dt><dd>controls known by name</dd></div>
 </dl>
 </div></section>
@@ -111,4 +140,5 @@
 <p>Questions, or want to test the next beta? Email <a href="mailto:beta@loopcartographer.com">beta@loopcartographer.com</a>.</p>
 <p>Not affiliated with Roland or the DOOM OS author. This site contains no Roland firmware. SP-404MKII is a trademark of Roland Corporation.</p>
 </div></footer>
+<script src="site.js?v=feae02bb" defer></script>
 </body></html>

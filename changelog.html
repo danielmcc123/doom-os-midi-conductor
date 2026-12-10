@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MIDI Conductor Changelog</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="description" content="What changed in each MIDI Conductor release.">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml"><link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3"><meta name="description" content="What changed in each MIDI Conductor release.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="site.css?v=449e32e3">
+<link rel="stylesheet" href="site.css?v=4bee8261">
 </head><body>
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i></span>MIDI Conductor <small>for SP-404MKII</small></a>
@@ -13,10 +13,81 @@
 </div></header>
 
 <div class="wrap doc">
-<aside class="rail"><p>Releases</p><ol><li><a href="#v0-7-4">0.7.4</a></li><li><a href="#v0-7-3">0.7.3</a></li><li><a href="#v0-7-2">0.7.2</a></li><li><a href="#v0-7-1">0.7.1</a></li><li><a href="#v0-7-0">0.7.0</a></li><li><a href="#v0-6-5-and-earlier">0.6.5 and earlier</a></li></ol></aside>
+<aside class="rail"><p>Releases</p><ol><li><a href="#v0-7-5">0.7.5</a></li><li><a href="#v0-7-4">0.7.4</a></li><li><a href="#v0-7-3">0.7.3</a></li><li><a href="#v0-7-2">0.7.2</a></li><li><a href="#v0-7-1">0.7.1</a></li><li><a href="#v0-7-0">0.7.0</a></li><li><a href="#v0-6-5-and-earlier">0.6.5 and earlier</a></li></ol></aside>
 <main>
 <h1>Changelog</h1>
 <p class="lead">What changed in each release.</p>
+<h2 id="v0-7-5">0.7.5 (10 December 2026)</h2>
+<p>Built on <strong>DOOM OS 0.7.4 (build 651C)</strong> for Roland firmware 5.52, like 0.7.4. Two more synths inside the SP, chords in a key
+across the whole project, sends and bus routing for every track, and a sequencer that can play a track per MIDI channel.</p>
+<h3>New</h3>
+<ul>
+<li><strong>WRAITH, a second built-in synth:</strong> Mutable Instruments' Plaits, 24 engines behind one set of dials, with GHOST's filter,
+  envelopes and LFO, its own programs, and a QUALITY setting (FULL or ECO) to save processor.</li>
+<li><strong>HAAR, a third built-in synth:</strong> granular. It plays a cloud of grains cut from one of your pads' samples, in stereo, up to
+  six notes and 32 grains, with DIFFUSE and DRY. PICK SOURCE lights the pads that hold a sample.</li>
+<li><strong>The synths are on the DEVICES channel dial</strong>, past channel 16: ALL, then GHOST, WRAITH and HAAR. Nothing needs waking.
+  ROLL + REVERSE moves the settings screens to the next synth, and with pad 1, 2 or 3 goes straight to one.</li>
+<li><strong>Each project keeps its own synth sounds, pattern by pattern.</strong> AUTO SAVE (SETUP), on to begin with, keeps a sound with its pattern as you
+  change it; with it off, PERSIST PATCH CHANGES sets the pattern's starting sound.</li>
+<li><strong>CIRCLE, a new MIDI FX:</strong> every note becomes a chord from a key, with one chord for the whole project, so a bass, a pad and
+  an arp follow the same change. Chords and types from the pads, nine voicings, strum, 14 scales and a FREE mode,
+  progressions (eight a project, 16 chords each), negative harmony, and a chord viewer on the circle of fifths.</li>
+<li><strong>STEPS, a new MIDI FX:</strong> a step sequencer for one value, a synth's CC or a setting of another slot, with GLIDE.</li>
+<li><strong>SENDS:</strong> every track, and each built-in synth, can send to BUS 1, BUS 2 and BUS 3 (the master effects). HOLD on DOOM OS's mixer
+  opens it, or ROLL + HOLD from anywhere. ALL sets a master level for each send. The dials record into the pattern.</li>
+<li><strong>ROUTING:</strong> RECORD SETTING on SENDS, or ROLL + RECORD SETTING from anywhere, draws how the buses are chained and lets you change it: TYPE A, TYPE B, each with
+  SKIP (BUS 1 and BUS 2 go past the master effects), and TYPE A NO BUS 4. The SP's input can go into any bus, and MARK and
+  REMAIN bring up each bus's effect on the SP's own screens.</li>
+<li><strong>Tracks by channel:</strong> a route to the SP has TRACKS, links from a MIDI channel to a track, so a multi-channel sequencer or
+  several keyboards each play their own track. A device can be on ALL channels. SP PADS sends a channel's notes to the SP's
+  pads by note number, for drum sequencers.</li>
+<li><strong>Chords from a sample:</strong> the notes Harmonize, CIRCLE and Arp add on a chromatic sample pad sound together on the one pad.
+  DOOM OS instruments play pitched without chromatic mode.</li>
+<li><strong>From a controller:</strong> a CC can be mapped to a track's sends and to ALL's, and a CC mapped to LEVEL, PAN, BUS, EQ or a send
+  picks up the value before it takes over. A project holds 256 CC MAP mappings (64 before).</li>
+<li><strong>Copying carries the MIDI setup:</strong> copying a project on the SP brings its devices, routes, MIDI FX, recorded moves and
+  synth sounds; COPY of a pad takes the pad's MIDI FX, and EXCHANGE swaps them.</li>
+<li><strong>SCALE:</strong> SNAP MAP (the white keys play the scale in order), and the whole-tone and gypsy scales.</li>
+<li><strong>SHIFT + VALUE</strong> moves through a track's MIDI FX slots, and on the CHAIN page through the pattern's tracks.</li>
+<li><strong>MicroFreak</strong> in the patcher's synth list.</li>
+<li><strong>Master effects per project:</strong> the effects on BUS 3 and BUS 4, and their dial values, are saved with each project and
+  come back when you load it. On a stock SP they are one setting for every project.</li>
+<li><strong>NEW PAD setting</strong> in the DOOM OS settings tab, under MIDI CONDUCTOR: the bus a pad starts on when it gets a sample.
+<strong>DRY</strong> (the default) puts it on no bus; <strong>BUS 1</strong> is the SP's own behaviour.</li>
+<li><strong>Each pattern has its own MIDI FX and synth sounds.</strong> Change an Arp or a synth's filter in one
+pattern and the others stay as they were. A pattern takes over what the one before it had the first time you go to it;
+projects from before play as they did.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><strong>Recording dial moves:</strong> a dial with nothing recorded records one pass of the pattern from your first turn, then plays
+  back. Recording stays on: turn a dial that has moves to take it over while you turn. MARK + REC ends it.</li>
+<li><strong>SHIFT + DEL removes a MIDI FX.</strong> A tap on DEL alone no longer does; on STEPS and progressions it deletes a step.</li>
+<li><strong>A new route to the SP starts with NOTES and CC on.</strong> With CC off, the SP gets none of that device's CCs, the ones for its
+  own bus effects included.</li>
+<li><strong>Screens keep up better while a busy pattern plays:</strong> tracks that send nothing cost nothing, a sample's MIDI FX notes are
+  started by the SP's own sample task, and the synths skip a wide-open filter. Chords on several sample pads at once are
+  still heavy, as every note is one of the SP's voices: play fewer notes or resample the part to a pad.</li>
+<li>GHOST plays up to six notes. Its bus is set on DOOM OS's mixer, and its tracks show on the mixer's meters.</li>
+<li>A MIDI Instrument's LEVEL and PAN on DOOM OS's mixer go to its synth as CC 7 and CC 10 (a device's MIXER setting).</li>
+<li>CIRCLE keeps the notes two chords share sounding through a change.</li>
+<li>The SP's VOLUME works while our screens are up.</li>
+<li><strong>MIDI Controls is now called MIDI Performance Banks.</strong> Nothing else about it changes: SHIFT + FX1..FX6, six banks of
+  CTRL dials that send CC.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Recording a keyboard onto a MIDI Instrument's track keeps every note as played, across the whole MIDI range, and DOOM OS's
+  step editor reaches that range too.</li>
+<li>A sample played from a keyboard above C4 sounds, up to F#4, and records as played.</li>
+<li>A MIDI Instrument no longer drops off its pad after a moment's bad reading of the pad.</li>
+<li>An arp no longer keeps playing after you let go when two keys make the same notes.</li>
+<li>A note repeated on the next step is no longer cut short by the first one's note-off.</li>
+<li>Deleting a MIDI Instrument removes its MIDI FX too.</li>
+<li>A new project with nothing set on the MIDI side no longer comes up after a restart with another project's MIDI
+  Instruments on its pads.</li>
+</ul>
 <h2 id="v0-7-4">0.7.4 (16 November 2026)</h2>
 <p>Built on <strong>DOOM OS 0.7.4 (build 651C)</strong> for Roland firmware 5.52. MIDI Instruments now go with their pad when you COPY or
 EXCHANGE it, and the MIDI SETTINGS menu shows which version you have.</p>
@@ -149,8 +220,8 @@ new device screens and a setup that belongs to each project.</p>
 <li><strong>Synths aren't built into the firmware any more.</strong> Pick them on the patcher page, download <code>DEVICES.CSV</code> and import it
   on the SP. Change them at any time without patching again.</li>
 <li>Recording dial moves is now <strong>MARK + REC</strong> (SHIFT + VALUE goes back to DOOM OS). Holding <strong>MARK</strong> catches a dial on
-  MIDI Controls, GHOST and MIDI FX.</li>
-<li>Setting a CTRL's synth and control on the MIDI Controls page is <strong>RECORD SETTING</strong> (MARK is catch).</li>
+  MIDI Performance Banks, GHOST and MIDI FX.</li>
+<li>Setting a CTRL's synth and control on the MIDI Performance Banks page is <strong>RECORD SETTING</strong> (MARK is catch).</li>
 <li>MIDI SETTINGS (SHIFT + REMAIN) has DEVICES, ROUTES and PATTERN. Pads are set up as MIDI Instruments instead.</li>
 <li>Device pickers leave out devices with no channel and input-only devices.</li>
 </ul>
@@ -170,4 +241,5 @@ release while it is reworked.</p>
 <p>Questions, or want to test the next beta? Email <a href="mailto:beta@loopcartographer.com">beta@loopcartographer.com</a>.</p>
 <p>Not affiliated with Roland or the DOOM OS author. This site contains no Roland firmware. SP-404MKII is a trademark of Roland Corporation.</p>
 </div></footer>
+<script src="site.js?v=feae02bb" defer></script>
 </body></html>

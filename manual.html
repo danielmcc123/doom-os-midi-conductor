@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MIDI Conductor Manual</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="description" content="How to play, sequence, route, shape and record your synths from the SP-404MKII with MIDI Conductor.">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml"><link rel="icon" href="favicon-32.png?v=3" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3"><meta name="description" content="How to play, sequence, route, shape and record your synths from the SP-404MKII with MIDI Conductor.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="site.css?v=449e32e3">
+<link rel="stylesheet" href="site.css?v=4bee8261">
 </head><body>
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i></span>MIDI Conductor <small>for SP-404MKII</small></a>
@@ -13,7 +13,7 @@
 </div></header>
 
 <div class="wrap doc">
-<aside class="rail"><p>Contents</p><ol><li><a href="#quick">Quick start</a></li><li><a href="#spset">SP settings</a></li><li><a href="#legend">Reading the screens</a></li><li><a href="#menu">MIDI SETTINGS</a></li><li><a href="#tracks">MIDI Instruments</a></li><li><a href="#devices">Devices</a></li><li><a href="#names">CC lists</a></li><li><a href="#sequencing">Sequencing synths</a></li><li><a href="#midi">MIDI Controls</a></li><li><a href="#auto">Recording dial moves</a></li><li><a href="#fx">MIDI FX</a></li><li><a href="#routes">Routing</a></li><li><a href="#ccmap">The CC MAP</a></li><li><a href="#ghost">GHOST</a></li><li><a href="#projects">Projects</a></li><li><a href="#rig">Bigger setups</a></li><li><a href="#keys">Key summary</a></li><li><a href="#limits">Limits</a></li><li><a href="#support">Support</a></li></ol></aside>
+<aside class="rail"><p>Contents</p><ol><li><a href="#quick">Quick start</a></li><li><a href="#spset">SP settings</a></li><li><a href="#legend">Reading the screens</a></li><li><a href="#menu">MIDI SETTINGS</a></li><li><a href="#tracks">MIDI Instruments</a></li><li><a href="#devices">Devices</a></li><li><a href="#names">CC lists</a></li><li><a href="#sequencing">Sequencing synths</a></li><li><a href="#midi">MIDI Performance Banks</a></li><li><a href="#auto">Recording dial moves</a></li><li><a href="#fx">MIDI FX</a></li><li><a href="#routes">Routing</a></li><li><a href="#ccmap">The CC MAP</a></li><li><a href="#sends">SENDS and ROUTING</a></li><li><a href="#synths">The built-in synths</a></li><li><a href="#projects">Projects</a></li><li><a href="#rig">Bigger setups</a></li><li><a href="#keys">Key summary</a></li><li><a href="#limits">Limits</a></li><li><a href="#support">Support</a></li></ol></aside>
 <main>
 <h1>Manual</h1>
 <p class="lead">How to play, sequence, shape, route and record your synths from the SP-404MKII.</p>
@@ -22,29 +22,33 @@
 <h2 id="quick">Quick start</h2>
 <p>Six steps from a freshly patched SP to a synth that plays and moves. Install first: see the <a href="patcher.html">patcher</a>.</p>
 <ol class="steps">
-<li><b>Set up the SP.</b> Set MIDI Mode to A and turn MIDI Through off. See <a href="#spset">SP settings</a>.</li>
+<li><b>Set up the SP.</b> Set MIDI Mode to A, keep Pad Note Out and SEQ Note Out on, and turn MIDI Through off. See <a href="#spset">SP settings</a>.</li>
 <li><b>Connect.</b> Run a MIDI cable from the SP's MIDI output to your synth's MIDI input. Most synths need a TRS-to-DIN adaptor, Type A (see <a href="#rig">Bigger setups</a>). Note the channel your synth listens on. Use 11 to 15 if you can: the SP itself sends each bank's pads on channels 1 to 10 (bank A on 1, bank B on 2 ...) and chromatic mode on 16, so a synth on one of those also plays those pads.</li>
 <li><b>Add the synth.</b> <kbd>SHIFT</kbd> + <kbd>REMAIN</kbd>, open <b>DEVICES</b>. On device 1, turn <b>CTRL 3</b> to your synth's channel. Press <kbd>VALUE</kbd> and open <b>NAME</b> to give it a name.</li>
 <li><b>Make a MIDI Instrument.</b> Open DOOM OS's instrument picker as you would to add a drum, pick <b>MIDI</b> and tap a free pad. The pad lights blue and the MIDI INSTRUMENT page opens: turn <kbd>VALUE</kbd> to your synth and press it. Hit the pad and the synth plays.</li>
-<li><b>Turn its dials.</b> <kbd>SHIFT</kbd> + <kbd>FX1</kbd> turns MIDI Controls on. Press <kbd>RECORD SETTING</kbd>, set CTRL 1's device with <b>CTRL 1</b> and its CC with <b>CTRL 2</b>, press <kbd>RECORD SETTING</kbd> again. Now CTRL 1 moves that control on the synth.</li>
+<li><b>Turn its dials.</b> <kbd>SHIFT</kbd> + <kbd>FX1</kbd> turns MIDI Performance Banks on. Press <kbd>RECORD SETTING</kbd>, set CTRL 1's device with <b>CTRL 1</b> and its CC with <b>CTRL 2</b>, press <kbd>RECORD SETTING</kbd> again. Now CTRL 1 moves that control on the synth.</li>
 <li><b>Record a sweep.</b> Start a pattern, hold <kbd>MARK</kbd> and press <kbd>REC</kbd>, then turn the dial. It plays back on every loop.</li>
 </ol>
 <p>Then add a chord, an echo or a rhythm with <a href="#fx">MIDI FX</a>: <kbd>PITCH/SPEED</kbd> + <kbd>FX1</kbd> on its track.</p>
+<p>No synth to hand? The SP has three of its own: see <a href="#synths">The built-in synths</a>.</p>
 
 <h2 id="spset">SP settings</h2>
-<p>Two settings in the SP's own SYSTEM settings change how MIDI Conductor behaves. Set them before you start.</p>
+<p>A few settings in the SP's own SYSTEM settings change how MIDI Conductor behaves. Set them before you start.</p>
 <h3>MIDI Mode: set it to A (essential)</h3>
 <p>In mode B the SP spreads the banks over a keyboard range, so each bank sends higher notes than the one before and bank E sounds several octaves too high on a synth. In mode A every bank sends the same 16 notes. Switch to mode A and the problem goes away.</p>
 <p>The SP sends a pad's note by its position in the bank and not by its number, so notes rise along a row and each row down is lower: pads 1 to 4 send 48 to 51, pads 5 to 8 send 44 to 47, pads 9 to 12 send 40 to 43 and pads 13 to 16 send 36 to 39. That is how the SP does it, and the patch doesn't change it.</p>
+<h3>Pad Note Out and SEQ Note Out: keep them on (essential)</h3>
+<p>MIDI Instruments and the built-in synths get their notes from the SP's own MIDI note output, which these two settings switch off. With <b>Pad Note Out</b> off, hitting a MIDI Instrument's pad plays nothing; with <b>SEQ Note Out</b> off, patterns play nothing on MIDI Instruments. A keyboard routed to a synth still works, which can make this hard to spot. Both are in UTILITY &gt; SYSTEM &gt; MIDI.</p>
 <h3>MIDI Through: turn it off (recommended)</h3>
 <p>With MIDI Through on, the SP also passes what it receives straight to its MIDI output. That is in addition to anything the patch <a href="#routes">routes</a> or plays, so a synth can hear the same notes twice, and a synth that echoes MIDI back can set up a loop. Turn it off and let the ROUTES grid decide what goes where.</p>
 <h2 id="mcset">MIDI Conductor settings</h2>
 <p>MIDI Conductor's own settings sit at the end of the DOOM OS tab in the SP's SYSTEM settings, under a <b>MIDI CONDUCTOR</b> heading after DOOM OS's own. They are saved with DOOM OS's settings and are the same in every project.</p>
 <ul>
 <li><b>START ANIM</b>: ON plays the MIDI Conductor animation at power-on, straight after DOOM OS's. OFF skips it.</li>
-<li><b>PICKUP</b>: ON makes a dial wait until it reaches its setting's value (see <a href="#catch">Pickup and catch</a>), on MIDI Controls, GHOST and MIDI FX. OFF makes the dials act at once.</li>
-<li><b>CTRL VIEW</b>: DIALS or BARS on the MIDI Controls page.</li>
+<li><b>PICKUP</b>: ON makes a dial wait until it reaches its setting's value (see <a href="#catch">Pickup and catch</a>), on MIDI Performance Banks, the synths, MIDI FX and SENDS. OFF makes the dials act at once.</li>
+<li><b>CTRL VIEW</b>: DIALS or BARS on the MIDI Performance Banks page.</li>
 <li><b>MIDI CLOCK</b>: FOLLOW starts and stops your gear with the SP. ALWAYS keeps the clock running and leaves starting and stopping your gear to you (see <a href="#clock">Clock and starting your gear</a>).</li>
+<li><b>NEW PAD</b>: the bus a pad starts on when it gets a sample, by loading, sampling, resampling or a DOOM OS instrument. DRY (the default) puts it on no bus, so the bus effects stay off it until you pick one. BUS 1 is the SP's own behaviour. Pads that already hold a sample keep their bus.</li>
 </ul>
 
 <h2 id="legend">Reading the screens</h2>
@@ -52,7 +56,7 @@
 <p>A small arrow beside a value means the dial is waiting to pick it up: turn the dial the way the arrow points.</p>
 
 <h2 id="menu">MIDI SETTINGS</h2>
-<p><kbd>SHIFT</kbd> + <kbd>REMAIN</kbd> opens the MIDI SETTINGS menu from any DOOM screen, with MIDI Controls on or off.</p>
+<p><kbd>SHIFT</kbd> + <kbd>REMAIN</kbd> opens the MIDI SETTINGS menu from any DOOM screen, with MIDI Performance Banks on or off.</p>
 <div class="tbl"><table>
 <tr><th>Entry</th><th>For</th></tr>
 <tr><td><b>DEVICES</b></td><td>Your synths: channel, name, CC names, what uses them</td></tr>
@@ -61,7 +65,7 @@
 </table></div>
 <p>Turn <kbd>VALUE</kbd> to pick, press it to open. <kbd>EXIT</kbd> goes back a level; in the menu it closes it. Which synth a pad plays is set on the pad's own <a href="#tracks">MIDI INSTRUMENT page</a>. The version of MIDI Conductor you have is at the right of the menu's title bar: give it when you report a problem.</p>
 <div class="shots">
-<figure><div class="screen"><img src="images/menu-07.png?v=074" alt="MIDI SETTINGS menu: DEVICES, ROUTES and PATTERN, with the version V0.7.4 on the title bar" width="804" height="420" loading="lazy"></div><figcaption>The MIDI SETTINGS menu</figcaption></figure>
+<figure><div class="screen"><img src="images/menu-07.png?v=075" alt="MIDI SETTINGS menu: DEVICES, ROUTES and PATTERN, with the version V0.7.5 on the title bar" width="804" height="420" loading="lazy"></div><figcaption>The MIDI SETTINGS menu</figcaption></figure>
 </div>
 
 <h2 id="tracks">MIDI Instruments</h2>
@@ -95,9 +99,9 @@
 <p>The devices sit side by side, numbered 1 to 7 along the top. Under the current one it says what uses it: <code>2 PADS 1 CTRL</code>, <code>1 ROUTE</code> or <code>NOT USED</code>.</p>
 <ul>
 <li>Turn <kbd>VALUE</kbd> (or <b>CTRL 1</b>) to pick a device.</li>
-<li><b>CTRL 3</b> sets its channel, 1 to 16. All the way down is <code>NO CH</code>. A new channel reaches every pad and CTRL that uses the device. A device at <code>NO CH</code> counts as unused: it isn't offered in the CTRL device dial or the MIDI INSTRUMENT list until it has a channel.</li>
+<li><b>CTRL 3</b> sets its channel, 1 to 16. All the way down is <code>NO CH</code>. A new channel reaches every pad and CTRL that uses the device. A device at <code>NO CH</code> counts as unused: it isn't offered in the CTRL device dial or the MIDI INSTRUMENT list until it has a channel. Past 16 come <b>ALL</b>, for a sequencer or controller that sends on several channels (see <a href="#trackch">Tracks by channel</a>), then the three <a href="#synths">built-in synths</a>: <b>GHOST</b>, <b>WRAITH</b> and <b>HAAR</b>.</li>
 <li>Press <kbd>VALUE</kbd> for the device's menu. <kbd>MARK</kbd> opens DEVICE FILES.</li>
-<li>An arrow beside CH marks an input only device. A padlock after the name means it can't be renamed (GHOST).</li>
+<li>An arrow beside CH marks an input only device. A padlock after the name means it can't be renamed (a built-in synth).</li>
 </ul>
 <div class="shots">
 <figure><div class="screen"><img src="images/device-carousel.png" alt="DEVICES: device 2, BASS, on channel 5, used by 2 pads and 1 CTRL" width="804" height="420" loading="lazy"></div><figcaption>BASS on channel 5, used by two pads and a CTRL</figcaption></figure>
@@ -111,10 +115,11 @@
 <tr><td><b>INPUT ONLY</b></td><td>YES for a controller that only sends to the SP. It's left out of the MIDI INSTRUMENT list and the CTRL device dial, and can't be a route's destination. It can only be set while nothing plays the device; a padlock shows until then.</td></tr>
 <tr><td><b>CC NAMES</b></td><td>The device's CC list (see below). Opens for a named device.</td></tr>
 <tr><td><b>RAW CCS</b></td><td>SHOW lets the CTRL dials and the CC MAP reach every CC number, not only the named ones. Handy when a list covers only part of a synth.</td></tr>
+<tr><td><b>MIXER</b></td><td>ON: moving the LEVEL or PAN of the device's MIDI Instruments in DOOM OS's mixer sends them to the synth as CC 7 (volume) and CC 10 (pan), so the fader works for a synth the way it does for a sample. They're sent when they change, from the mixer, a CC map, a recorded move or a DUCK, never just because a project loads. Turn it OFF for a synth that uses CC 7 or 10 for something else.</td></tr>
 <tr><td><b>USAGE</b></td><td>How many pads, CTRLs and routes use the device (<code>PAD:CTRL:ROUTE</code>), and a list of them.</td></tr>
 </table></div>
 <div class="shots">
-<figure><div class="screen"><img src="images/device-menu-locked.png" alt="BASS device menu: NAME BASS, INPUT ONLY locked at NO, CC NAMES NONE, RAW CCS SHOW, USAGE 2:1:0" width="804" height="420" loading="lazy"></div><figcaption>BASS is in use, so INPUT ONLY is locked</figcaption></figure>
+<figure><div class="screen"><img src="images/device-menu-locked.png" alt="BASS device menu: NAME BASS, INPUT ONLY locked at NO, CC NAMES NONE, RAW CCS SHOW, MIXER ON, USAGE 2:1:0" width="804" height="420" loading="lazy"></div><figcaption>BASS is in use, so INPUT ONLY is locked</figcaption></figure>
 <figure><div class="screen"><img src="images/device-name.png" alt="NAME editor: SYNTH-2 with the cursor on one letter" width="804" height="420" loading="lazy"></div><figcaption>Naming a device</figcaption></figure>
 </div>
 <h3>CC NAMES</h3>
@@ -127,7 +132,7 @@
 <figure><div class="screen"><img src="images/device-ccnames.png" alt="BASS CC NAMES: 43 CUTOFF, 44 RESO, 45 EG INT, 74 BRIGHT" width="804" height="420" loading="lazy"></div><figcaption>A device's CC names</figcaption></figure>
 </div>
 <h3>USAGE</h3>
-<p>Every pad, CTRL and route that uses the device, in a table. Press <kbd>VALUE</kbd> on a row to go there: a pad opens its MIDI INSTRUMENT page, a CTRL its MIDI Controls page, a route its settings. <kbd>DEL</kbd> on a pad or CTRL takes it off the device after asking; it keeps sending on the same channel.</p>
+<p>Every pad, CTRL and route that uses the device, in a table. Press <kbd>VALUE</kbd> on a row to go there: a pad opens its MIDI INSTRUMENT page, a CTRL its MIDI Performance Banks page, a route its settings. <kbd>DEL</kbd> on a pad or CTRL takes it off the device after asking; it keeps sending on the same channel.</p>
 <div class="shots">
 <figure><div class="screen"><img src="images/device-usage.png" alt="BASS USAGE: PAD B11, PAD E5, CTRL 19 CC 34" width="804" height="420" loading="lazy"></div><figcaption>Everything that uses BASS</figcaption></figure>
 </div>
@@ -192,12 +197,12 @@
 <p>The screen says what happened for a moment: GEAR START, GEAR START ON THE BAR, GEAR STOP, or GEAR AND PATTERN START or STOP. Both work on the MIDI FX screens too.</p>
 <p>On DOOM OS's page, DOOM OS gets <kbd>PITCH/SPEED</kbd> when you let go of it, and not at all when you press another key with it. So on the mixer, a tap still opens the EQ, and these shortcuts don't.</p>
 
-<h2 id="midi">MIDI Controls</h2>
-<p>With MIDI Controls on, the CTRL dials send CC instead of changing the effect. There are 36 CTRLs: six banks of six.</p>
+<h2 id="midi">MIDI Performance Banks</h2>
+<p>With MIDI Performance Banks on, the CTRL dials send CC instead of changing the effect. There are 36 CTRLs: six banks of six.</p>
 <ul>
-<li><kbd>SHIFT</kbd> + <kbd>FX1</kbd>..<kbd>FX6</kbd> turns MIDI Controls on at that bank. The bank's FX key lights and the title bar shows it.</li>
+<li><kbd>SHIFT</kbd> + <kbd>FX1</kbd>..<kbd>FX6</kbd> turns MIDI Performance Banks on at that bank. The bank's FX key lights and the title bar shows it.</li>
 <li><kbd>VALUE</kbd> flips between CTRL 1 to 3 (page 1/2) and CTRL 4 to 6 (page 2/2).</li>
-<li><kbd>EXIT</kbd> turns MIDI Controls off.</li>
+<li><kbd>EXIT</kbd> turns MIDI Performance Banks off.</li>
 </ul>
 <p>The title bar names the bank and the three CTRLs on the page. Each CTRL shows its value as a number over a dial, then its device or channel and its CC. An <b>A</b> beside the dial means it has recorded moves. If you prefer bars to dials, set <b>CTRL VIEW</b> to BARS (see <a href="#mcset">MIDI Conductor settings</a>).</p>
 <div class="shots">
@@ -215,21 +220,23 @@
 <figure><div class="screen"><img src="images/midi-edit.png" alt="Edit mode with CTRL 2 boxed" width="804" height="420" loading="lazy"></div><figcaption>Editing CTRL 2</figcaption></figure>
 </div>
 <h3 id="catch">Pickup and catch</h3>
-<p>The three dials are shared by every bank and page, so when you arrive a dial is rarely where its control's value is. A dial that is not on its value does nothing until you turn it past that value, then it takes over. An arrow beside the dial shows which way to turn it. Changing page or bank, or turning MIDI Controls off and on, makes every dial pick up again. The same goes for GHOST and MIDI FX. Set <b>PICKUP</b> to OFF in the <a href="#mcset">MIDI Conductor settings</a> to make the dials act at once.</p>
-<p>To go somewhere else at once, hold <kbd>MARK</kbd> and turn the dial. Nothing is sent while you hold it; the dial and number show where you have turned to, with a <b>C</b> beside it. Let go of <kbd>MARK</kbd> and the value jumps there, is sent once, and the dial follows from then on. Catch works the same on MIDI Controls, GHOST and MIDI FX. A tap on <kbd>MARK</kbd> on its own does nothing on these screens.</p>
+<p>The three dials are shared by every bank and page, so when you arrive a dial is rarely where its control's value is. A dial that is not on its value does nothing until you turn it past that value, then it takes over. An arrow beside the dial shows which way to turn it. Changing page or bank, or turning MIDI Performance Banks off and on, makes every dial pick up again. The same goes for the built-in synths, MIDI FX and SENDS. Set <b>PICKUP</b> to OFF in the <a href="#mcset">MIDI Conductor settings</a> to make the dials act at once.</p>
+<p>To go somewhere else at once, hold <kbd>MARK</kbd> and turn the dial. Nothing is sent while you hold it; the dial and number show where you have turned to, with a <b>C</b> beside it. Let go of <kbd>MARK</kbd> and the value jumps there, is sent once, and the dial follows from then on. Catch works the same on MIDI Performance Banks, the synths, MIDI FX and SENDS. A tap on <kbd>MARK</kbd> on its own does nothing on these screens.</p>
 
 <h2 id="auto">Recording dial moves</h2>
-<p>Record CTRL moves into a pattern and they play back as CC on every loop. Each CTRL gets 64 points per pattern, so slow sweeps stay smooth. GHOST and MIDI FX record their dials the same way.</p>
+<p>Record CTRL moves into a pattern and they play back as CC on every loop. Each CTRL gets 64 points per pattern, so slow sweeps stay smooth. The built-in synths, MIDI FX and SENDS record their dials the same way.</p>
 <ul>
-<li>Hold <kbd>MARK</kbd> and press <kbd>REC</kbd> to start and stop recording. The title bar shows <code>REC</code>. (<kbd>REC</kbd> on its own is still DOOM OS's pattern recording, and <kbd>SHIFT</kbd> + <kbd>VALUE</kbd> its mute.)</li>
-<li>Moves play back whenever the pattern runs, with MIDI Controls on or off.</li>
-<li>Grab a CTRL during playback and you take over until the pattern loops.</li>
-<li>An <b>A</b> next to a CTRL means it has moves in this pattern.</li>
+<li>Hold <kbd>MARK</kbd> and press <kbd>REC</kbd> to switch recording on. The title bar shows <code>REC</code>. (<kbd>REC</kbd> on its own is still DOOM OS's pattern recording, and <kbd>SHIFT</kbd> + <kbd>VALUE</kbd> its mute.)</li>
+<li>A dial with nothing recorded records one pass of the pattern, starting from your first turn. Then it plays back, and you can see the dial move on screen.</li>
+<li>Recording stays on. Turn a dial that already has moves and you take it over while you turn; half a second after you stop, it lets go and its moves play again.</li>
+<li><kbd>MARK</kbd> + <kbd>REC</kbd> again switches recording off.</li>
+<li>Moves play back whenever the pattern runs, with MIDI Performance Banks on or off.</li>
+<li>An <b>A</b> next to a dial means it has moves in this pattern.</li>
 </ul>
 <div class="shots">
 <figure><div class="screen"><img src="images/midi-rec.png" alt="MIDI page with REC in the title bar" width="804" height="420" loading="lazy"></div><figcaption>Recording</figcaption></figure>
 </div>
-<p>Every pattern (A1 to J16) keeps its own moves, saved on the SP with the project.</p>
+<p>Every pattern (A1 to J16) keeps its own moves, saved on the SP with the project. For MIDI FX and SENDS together, a pattern holds moves for up to 32 settings.</p>
 <h3>Clearing moves</h3>
 <p>All of these clear the current pattern only.</p>
 <ul>
@@ -239,13 +246,16 @@
 </ul>
 
 <h2 id="fx">MIDI FX</h2>
-<p>MIDI FX change the notes a track plays before they reach the synth: add a chord, turn it into a rhythm, keep it in key, echo it, drop notes at random, or move a synth's controls in time with the music. Each MIDI Instrument or GHOST track has a chain of six slots, FX1 to FX6, run in order, so one slot's notes feed the next: Harmonize then Euclid plays the chord in a rhythm.</p>
-<p>MIDI FX work on every kind of track: MIDI Instruments, GHOST, sample pads and DOOM OS's own instruments. On a MIDI Instrument or GHOST track they take the notes from the pattern, from the pads, and from a synth <a href="#routes">routed</a> to the track's device.</p>
+<p>MIDI FX change the notes a track plays before they reach the synth: add a chord, turn it into a rhythm, keep it in key, echo it, drop notes at random, or move a synth's controls in time with the music. Each track has a chain of six slots, FX1 to FX6, run in order, so one slot's notes feed the next: Harmonize then Euclid plays the chord in a rhythm.</p>
+<p>MIDI FX work on every kind of track: MIDI Instruments, the built-in synths, sample pads and DOOM OS's own instruments. On a MIDI Instrument's track they take the notes from the pattern, from the pads, and from a synth <a href="#routes">routed</a> to the track's device.</p>
 <h3 id="fxsamples">On samples and DOOM OS instruments</h3>
 <p>Give a sample track or a DOOM OS instrument track a chain and its pattern steps and pad hits go through it too. The extra notes play the pad again.</p>
+<p><b>Chords on samples are heavy.</b> Every note of a chord on a sample pad is one of the SP's own voices. A few sample tracks playing CIRCLE or Harmonize chords at once can slow the screens. If they do, play fewer notes (a smaller TYPE or VOICE), or bounce the part: resample the chords to a pad on the SP and play that pad in their place. Chords on a MIDI Instrument, GHOST, WRAITH or HAAR don't use the SP's voices.</p>
 <ul>
 <li><b>Echo, Chance, Randomize, Euclid, Arp, Swing, Loop Stretch, Time Elastic:</b> repeat, drop or move the pad's hits.</li>
 <li><b>Harmonize, Scale and Echo's PITCH</b> change the pitch only when the SP's pad mode is chromatic. On plain pads the extra notes play at the pad's own pitch, and Scale does nothing.</li>
+<li><b>Chords sound together.</b> The notes Harmonize, CIRCLE and Arp add on a chromatic pad play at once on the one pad, as the SP's own POLY does. Copies of the sample on up to three pads straight after it in the same bank each take a note too.</li>
+<li><b>A DOOM OS instrument</b> (WAVE, FM and the rest) always plays pitched: a plain hit is its root note, so Harmonize, Arp and Randomize's pitch work without chromatic mode.</li>
 <li><b>Euclid's GATE</b> goes up to <b>TIE</b>: each hit rings until the next one, like a one-shot. That suits samples best.</li>
 <li><b>LFO and ENV</b> can move the SP's mixer and MIDI FX settings. A sample has no synth, so their CC to a device does nothing.</li>
 <li>Tracks without a chain play as they always have.</li>
@@ -254,9 +264,10 @@
 <h3>Using them</h3>
 <ul>
 <li>On DOOM OS's page, hold <kbd>PITCH/SPEED</kbd> and press <kbd>FX1</kbd>..<kbd>FX6</kbd>: that slot of the current track. The title reads pad, slot and effect: <code>C6 MIDI FX1 HARMONIZE</code>.</li>
-<li><b>An empty slot:</b> turn <kbd>VALUE</kbd> through the 11 effects and press it to add one.</li>
+<li><b>An empty slot:</b> turn <kbd>VALUE</kbd> through the effects and press it to add one.</li>
 <li><b>An effect:</b> CTRL 1 to 3 set the three settings on screen. Turn or press <kbd>VALUE</kbd> for the next page.</li>
-<li>Hold <kbd>MARK</kbd> and turn a dial to <a href="#catch">catch</a> it. <kbd>START/END</kbd> switches the slot on and off, keeping its settings; switched off, its waiting notes (an Echo's repeats) stop. A tap on <kbd>DEL</kbd> removes the effect (no question), so you can pick another.</li>
+<li>Hold <kbd>MARK</kbd> and turn a dial to <a href="#catch">catch</a> it. <kbd>START/END</kbd> switches the slot on and off, keeping its settings; switched off, its waiting notes (an Echo's repeats) stop. <kbd>SHIFT</kbd> + <kbd>DEL</kbd> removes the effect (no question), so you can pick another.</li>
+<li><kbd>SHIFT</kbd> + <kbd>VALUE</kbd> moves through the track's slots, FX1 to FX6. On the CHAIN page it moves through the pattern's tracks.</li>
 <li>Hold <kbd>REVERSE</kbd> for a quick look at the whole chain. <kbd>PITCH/SPEED</kbd> + another FX key goes to that slot.</li>
 <li><kbd>MARK</kbd> + <kbd>REC</kbd> records dial moves into the pattern; <kbd>DEL</kbd> + turn a dial clears one. <kbd>EXIT</kbd> closes.</li>
 </ul>
@@ -270,7 +281,7 @@
 <li>Turn <kbd>VALUE</kbd> to pick a slot. A frame shows which.</li>
 <li>Turn <b>CTRL 1</b> to move the picked effect along the chain. The others shift up to make room.</li>
 <li>Turn <b>CTRL 2</b> to set its <b>SOURCE</b>: <b>CHAIN</b> (left) takes what the slot before it sends, <b>PAD</b> (right) takes the pad's own note. A PAD slot shows PAD in its box.</li>
-<li><kbd>START/END</kbd> switches it on or off. A tap on <kbd>DEL</kbd> removes it.</li>
+<li><kbd>START/END</kbd> switches it on or off. <kbd>SHIFT</kbd> + <kbd>DEL</kbd> removes it.</li>
 <li>Press <kbd>VALUE</kbd> to open that slot's own page; <kbd>EXIT</kbd> comes back to the chain. <kbd>EXIT</kbd> on the chain closes it.</li>
 </ul>
 <p>Effects normally run in a line, each taking what the one before sends. A <b>SOURCE PAD</b> slot works beside the line instead: it takes the note you played, and its notes join the rest. Some examples:</p>
@@ -285,14 +296,14 @@
 <div class="shots">
 <figure><div class="screen"><img src="images/fx-chain-page.png" alt="The CHAIN page: FX1 EUCLD, FX2 EUCLD with SOURCE PAD framed, FX3 ECHO off, FX4 LFO, FX5 and FX6 empty, and two help lines" width="804" height="420" loading="lazy"></div><figcaption>The CHAIN page: FX2 picked, its SOURCE set to PAD</figcaption></figure>
 </div>
-<p>The chains are saved with the project. A chain belongs to the track's pad, so it plays the same in every pattern.</p>
+<p>A chain belongs to the track's pad and to the pattern: each pattern keeps its own chains and settings, so an Arp can be on in one pattern and off in the next. A pattern you haven't changed anything in yet starts with what the pattern before it had (see <a href="#projects">Projects</a>).</p>
 
 <h3>The effects</h3>
 <div class="tbl"><table>
 <tr><th>Effect</th><th>What it does</th><th>Settings</th></tr>
 <tr><td><b>HARMONIZE</b></td><td>Adds up to seven notes to each note: a chord from one key.</td><td>NOTE 2 to NOTE 8: OFF or −36 to +36 semitones</td></tr>
 <tr><td><b>ECHO</b></td><td>Repeats each note in time, fading, and can climb in pitch.</td><td>RATE, REPEATS (1–16), DECAY, PITCH (±12 per repeat), GATE</td></tr>
-<tr><td><b>SCALE</b></td><td>Keeps every note in a key.</td><td>KEY, SCALE (major, minor, the modes, harmonic and melodic minor, pentatonics, blues), SNAP (DOWN, UP, NEAR or DROP)</td></tr>
+<tr><td><b>SCALE</b></td><td>Keeps every note in a key.</td><td>KEY, SCALE (major, minor, the modes, harmonic and melodic minor, pentatonics, blues, whole tone and gypsy), SNAP (DOWN, UP, NEAR, DROP, or MAP: the white keys play the scale in order)</td></tr>
 <tr><td><b>CHANCE</b></td><td>Each note plays or not, at random. LOOP repeats earlier choices, so the randomness can settle into a pattern.</td><td>CHANCE, LOOP, LENGTH (1–16)</td></tr>
 <tr><td><b>RANDOMIZE</b></td><td>Random changes to pitch, octave and velocity.</td><td>PITCH, OCTAVE, VELO, AMOUNT, LOOP, LENGTH, SHAPE (EVEN or BELL), BIAS</td></tr>
 <tr><td><b>DISPATCH</b></td><td>Shares notes out over up to three synths: in turn, a chord's notes split, or at random.</td><td>MODE (ROUND, CHORD, RANDOM), TO 1, TO 2, TO 3 (THIS track's synth or a device)</td></tr>
@@ -303,6 +314,9 @@
 <tr><td><b>LFO</b></td><td>A wave that moves a CC on the track's synth, or a setting of another slot.</td><td>RATE (1/16 to 8 BARS), SHAPE (SINE, TRI, SAW, SQUARE, RANDOM, DRIFT), DEPTH, CENTER, and its TARGET</td></tr>
 <tr><td><b>ENV</b></td><td>An envelope started by each note, moving a CC or a setting of another slot.</td><td>DEPTH, ATTACK, DECAY, SUSTAIN, RELEASE, CENTER, and its TARGET</td></tr>
 <tr><td><b>TIME ELASTIC</b></td><td>Plays the track's pattern faster or slower than the tempo, falling back into step every few bars. Press <kbd>VALUE</kbd> to put it back in step now.</td><td>SPEED (±50 %), FINE, RESYNC (NEVER, 1 to 16 BARS)</td></tr>
+<tr><td><b>DUCK</b></td><td>A MIDI sidechain: dips this track's level in DOOM OS's mixer each time another track plays a hit, then brings it back. It works while the pattern plays.</td><td>SOURCE (the track that triggers it, T1 to T16), DEPTH (100 is silent), HOLD, RELEASE</td></tr>
+<tr><td><b>CIRCLE</b></td><td>Turns every note into a chord from a key, with one chord for the whole project. See <a href="#circle">CIRCLE</a>.</td><td>CHORD, TYPE, VOICE, KEY, MODE, CHANGE, PLAYS, INPUT, STRUM, LINK, and its progressions</td></tr>
+<tr><td><b>STEPS</b></td><td>A step sequencer for one value: a CC on the track's synth or a setting of another slot. See <a href="#steps">STEPS</a>.</td><td>STEP, VALUE, LENGTH (1&ndash;16), RATE, GLIDE, SYNC, and its TARGET</td></tr>
 </table></div>
 <p>Rates run from 1/32 to 1/2, with triplets and dotted values. Percentages show as plain numbers, as the SP's font has no % sign.</p>
 <div class="shots">
@@ -310,11 +324,63 @@
 <figure><div class="screen"><img src="images/fx-euclid.png" alt="EUCLID: 5 hits over 16 steps" width="804" height="420" loading="lazy"></div><figcaption>Euclid: 5 hits over 16 steps</figcaption></figure>
 <figure><div class="screen"><img src="images/fx-elastic.png" alt="TIME ELASTIC: SPEED -6, RESYNC 4 BARS, SYNC IN 43" width="804" height="420" loading="lazy"></div><figcaption>Time Elastic at 94 % of the tempo</figcaption></figure>
 </div>
+<h3 id="circle">CIRCLE</h3>
+<p>CIRCLE turns each note into a chord from a key. There is one chord for the whole project, so a bass, a pad and an arp on different tracks all follow the same change. Put a CIRCLE on each track that should follow it.</p>
+<ol class="steps">
+<li>On the track, <kbd>PITCH/SPEED</kbd> + <kbd>FX1</kbd> and pick <b>CIRCLE</b>. Tap <kbd>PITCH/SPEED</kbd> to give CIRCLE the pads; tap again to give them back.</li>
+<li>Play notes into the track from the pattern, the pads or a keyboard: they play the chord.</li>
+<li>Pads 1 to 7 pick the key's seven chords. Pads 9 to 15 pick the chord's type. Pad 16 plays a waiting chord now.</li>
+</ol>
+<p>A change of chord waits for the CHANGE line, so it lands in time. Notes that are in both chords keep sounding; the rest stop and the new ones start. While the pattern plays, every CIRCLE page shows <code>BAR.BEAT</code> at the right (2.3 is the second bar's third beat), so you can pick the next chord in time.</p>
+<p>The pads show where you are. The chord playing is blue, a dim green pad is where that chord most likes to go next, and a cyan one is a softer move.</p>
+<p id="circle-pads"><b>The pads on CIRCLE.</b> With the pads given to CIRCLE (a tap on <kbd>PITCH/SPEED</kbd>), this is what each does. Pad 1 is top left, as on the SP.</p>
+<div class="padmaps"><figure class="padmap"><div class="pm-t">In a key</div><div class="pm-g"><div class="pm-c ch"><span>1</span><b>I</b></div><div class="pm-c ch"><span>2</span><b>II</b></div><div class="pm-c ch"><span>3</span><b>III</b></div><div class="pm-c ch"><span>4</span><b>IV</b></div><div class="pm-c ch"><span>5</span><b>V</b></div><div class="pm-c ch"><span>6</span><b>VI</b></div><div class="pm-c ch"><span>7</span><b>VII</b></div><div class="pm-c off"><span>8</span><b></b></div><div class="pm-c ty"><span>9</span><b>TRIAD</b></div><div class="pm-c ty"><span>10</span><b>7TH</b></div><div class="pm-c ty"><span>11</span><b>6TH</b></div><div class="pm-c ty"><span>12</span><b>9TH</b></div><div class="pm-c ty"><span>13</span><b>SUS2</b></div><div class="pm-c ty"><span>14</span><b>SUS4</b></div><div class="pm-c ty"><span>15</span><b>ALT</b></div><div class="pm-c now"><span>16</span><b>NOW</b></div></div><figcaption>Pads 1 to 7: the key's chords. Pads 9 to 15: the chord's type. Pad 16, NOW: play a waiting chord at once.</figcaption></figure><figure class="padmap"><div class="pm-t">With ROLL held</div><div class="pm-g"><div class="pm-c ch"><span>1</span><b>HOME</b></div><div class="pm-c ch"><span>2</span><b>REL</b></div><div class="pm-c ch"><span>3</span><b>PAR</b></div><div class="pm-c ch"><span>4</span><b>IV</b></div><div class="pm-c ch"><span>5</span><b>V</b></div><div class="pm-c ch"><span>6</span><b>+1</b></div><div class="pm-c ch"><span>7</span><b>+2</b></div><div class="pm-c off"><span>8</span><b></b></div><div class="pm-c off"><span>9</span><b></b></div><div class="pm-c off"><span>10</span><b></b></div><div class="pm-c off"><span>11</span><b></b></div><div class="pm-c off"><span>12</span><b></b></div><div class="pm-c off"><span>13</span><b></b></div><div class="pm-c off"><span>14</span><b></b></div><div class="pm-c off"><span>15</span><b></b></div><div class="pm-c off"><span>16</span><b></b></div></div><figcaption>Jump the key: HOME (back to the pattern's key, or the one you set), REL (relative), PAR (parallel), IV, V, up a semitone, up a tone.</figcaption></figure><figure class="padmap"><div class="pm-t">In FREE mode</div><div class="pm-g"><div class="pm-c ch"><span>1</span><b>C</b></div><div class="pm-c ch"><span>2</span><b>C#</b></div><div class="pm-c ch"><span>3</span><b>D</b></div><div class="pm-c ch"><span>4</span><b>D#</b></div><div class="pm-c ch"><span>5</span><b>E</b></div><div class="pm-c ch"><span>6</span><b>F</b></div><div class="pm-c ch"><span>7</span><b>F#</b></div><div class="pm-c ch"><span>8</span><b>G</b></div><div class="pm-c ch"><span>9</span><b>G#</b></div><div class="pm-c ch"><span>10</span><b>A</b></div><div class="pm-c ch"><span>11</span><b>A#</b></div><div class="pm-c ch"><span>12</span><b>B</b></div><div class="pm-c off"><span>13</span><b></b></div><div class="pm-c ty"><span>14</span><b>TYPE&minus;</b></div><div class="pm-c ty"><span>15</span><b>TYPE+</b></div><div class="pm-c now"><span>16</span><b>NOW</b></div></div><figcaption>Pads 1 to 12: the root, C to B. Pads 14 and 15: the type before or after. Pad 16: NOW.</figcaption></figure></div>
+<p>On the progression's pages (5 and 6) pad <i>n</i> is step <i>n</i>. The SP's own <kbd>HOLD</kbd> key holds the chord in every layout.</p>
+<div class="tbl"><table>
+<tr><th>Page</th><th>Settings</th></tr>
+<tr><td>1</td><td><b>CHORD</b> (I to VII), <b>TYPE</b> (TRIAD, 7TH, 6TH, 9TH, SUS2, SUS4, ALT, POWER, ADD9, 6/9, 11TH), <b>VOICE</b> (ROOT, 1ST, 2ND, OPEN, WIDE, SMOOTH, SPREAD, QUARTL, DROP2)</td></tr>
+<tr><td>2</td><td><b>KEY</b>, <b>MODE</b> (14 scales, or FREE), <b>CHANGE</b> (NOW, BEAT, 1 BAR, 2 BARS, 4 BARS)</td></tr>
+<tr><td>3</td><td><b>PLAYS</b> (CHORD, ROOT, ROOT+5, BASS, TOP, UPPER: which notes of the chord this track plays), <b>INPUT</b>, <b>STRUM</b> (up or down)</td></tr>
+<tr><td>4</td><td><b>LINK</b> (ON: this CIRCLE follows the project's chord; OFF: it keeps its own), <b>PROG</b> (the progression, A to H), <b>PLAY</b> (the progression on or off)</td></tr>
+<tr><td>5 and 6</td><td>The progression's steps: <b>STEP</b>, <b>CHORD</b>, <b>TYPE</b>, then <b>LENGTH</b>, <b>VOICE</b>, <b>COLOUR</b></td></tr>
+<tr><td>7</td><td>The chord viewer: the chord drawn on the circle of fifths, with the next chord beside it</td></tr>
+</table></div>
+<div class="shots"><figure><div class="screen"><img src="images/fx-circle.png" alt="CIRCLE page 1 of 7: the chord wheel on VI, A MIN7 in C major, with CHORD, TYPE and VOICE" width="804" height="420" loading="lazy"></div><figcaption>CIRCLE: the chord, its name and notes</figcaption></figure><figure><div class="screen"><img src="images/fx-circle-viewer.png" alt="CIRCLE page 7: A minor 7 drawn on the circle of fifths" width="804" height="420" loading="lazy"></div><figcaption>The chord viewer</figcaption></figure></div>
+<p id="circle-input"><b>INPUT: what a note does when it reaches CIRCLE.</b></p>
+<p>CIRCLE needs two things to play: which chord, and when. <b>INPUT</b> (page 3) decides where each comes from. A new CIRCLE starts on NOTES.</p>
+<div class="tbl"><table>
+<tr><th>INPUT</th><th>Which chord</th><th>When it plays</th></tr>
+<tr><td><b>NOTES</b></td><td>The note's pitch picks it: in C major, C plays the I chord, D the II, and so on</td><td>When the note plays</td></tr>
+<tr><td><b>TRIG</b></td><td>The chord already picked on CIRCLE, by the chord pads or a progression</td><td>When any note plays; its pitch doesn't matter</td></tr>
+<tr><td><b>PADS</b></td><td>The chord pad you press</td><td>As you press it, for as long as you hold it</td></tr>
+</table></div>
+<ul>
+<li><b>NOTES</b> is for playing chords from a keyboard or a pattern, one note a chord. A note that isn't in the key plays the chord of the scale note below it. The chord you play becomes the project's chord, so every other track's CIRCLE follows it.</li>
+<li><b>TRIG</b> is for rhythms: a pattern or an Arp sets the timing and CIRCLE the harmony. The chord is voiced near the note that triggered it, so low notes give low chords and high notes high ones. Sixteen steps of one note in a pattern become sixteen hits of whatever chord is current.</li>
+<li><b>PADS</b> is for playing chords live from the pads, on a synth or on a sample pad. Notes from a pattern still play the chord, as with TRIG.</li>
+<li>With NOTES and TRIG the chord pads pick the chord without a sound: nothing plays until a note arrives.</li>
+<li><b>With a progression, use TRIG.</b> The progression changes the chord step by step and the notes in your pattern play it. On NOTES each note would pick its own chord and take over from the progression until its next step. A chord pad tapped while a progression plays does the same, which is handy for a one-off change.</li>
+</ul>
+<ul>
+<li><b>Keys:</b> chord names are spelt by the key. In <b>FREE</b> mode, CHORD is one of 12 roots and TYPE one of 18 shapes (MAJ7, MIN9, MIN7B5 and more), the same shape on any root. Hold <kbd>ROLL</kbd> and press pads 1 to 7 to jump the key: HOME, REL, PAR, IV, V, +1, +2. <kbd>MARK</kbd> on the KEY page gives the pattern a key of its own.</li>
+<li><b>Progressions:</b> eight a project, A to H, with up to 16 chords each, from half a beat to 4 bars a chord. On page 5, hold <kbd>MARK</kbd> and tap chord pads to record one, a chord a bar (pad 8 is a rest), then let go. Set PLAY to ON on page 4 and press play. A step can borrow its chord from the parallel key or play its negative (COLOUR). A tap on <kbd>DEL</kbd> deletes the step. A pattern can have a progression of its own.</li>
+<li><b>HOLD and negative harmony:</b> the SP's own <kbd>HOLD</kbd> key holds the chord. Hold it and press a chord pad to play that chord's negative.</li>
+</ul>
+
+<h3 id="steps">STEPS</h3>
+<p>STEPS is a small step sequencer for one value: up to 16 steps that set a CC on the track's synth, or a setting of another slot on the track (CIRCLE's CHORD, a Euclid's HITS, an Echo's DECAY).</p>
+<ul>
+<li>Add STEPS to a slot, press <kbd>RECORD SETTING</kbd> and pick its TARGET, as for an LFO. On a built-in synth's track the list offers the synth's settings by name.</li>
+<li>Tap <kbd>PITCH/SPEED</kbd> to give STEPS the pads: pad 1 to 16 picks that step. <kbd>CTRL 2</kbd> sets the step's value; a tap on <kbd>DEL</kbd> empties it. The step playing is white, the one you are setting bright, steps with a value orange.</li>
+<li>Page 1 has STEP, VALUE and LENGTH (how many steps play). Page 2 has RATE, GLIDE (slide from one step's value to the next) and SYNC.</li>
+</ul>
+
+<div class="shots"><figure><div class="screen"><img src="images/fx-steps.png" alt="STEPS page 1 of 2: sixteen empty steps, with STEP, VALUE and LENGTH" width="804" height="420" loading="lazy"></div><figcaption>STEPS, before any step is set</figcaption></figure></div>
 <h3>LFO and ENV</h3>
 <p>What an LFO or ENV moves is its <b>TARGET</b>: a CC on the track's own synth, or a setting of another slot on the same track (FX1..FX6), such as a Euclid's HITS or an Echo's DECAY. Both pages show the wave, with the TARGET named under it, for example <b>TARGET MS2000 CUTOFF</b> or <b>TARGET FX2 ECHO DECAY</b>.</p>
 <p>A new LFO or ENV has no TARGET (<b>NO TARGET</b> shows) and moves nothing until you set one. To set or change it, press <b>RECORD SETTING</b>: the TARGET list opens. Turn <b>VALUE</b> to pick CC or a slot and press it to open its list (the synth's named CCs, or the slot's settings), then turn and press again to set it. <b>EXIT</b> steps back. Nothing changes while you browse, so a playing LFO keeps moving what it moved until you press.</p>
 <p>DEPTH goes both ways: a negative depth moves the other way.</p>
-<p>To spare the MIDI cable, an LFO or ENV sends at most about a hundred CCs a second to a synth, and only when the value changes. A large jump still goes at once. To GHOST it sends every step, as GHOST is inside the SP.</p>
+<p>To spare the MIDI cable, an LFO or ENV sends at most about a hundred CCs a second to a synth, and only when the value changes. A large jump still goes at once. To a built-in synth it sends every step, as those are inside the SP.</p>
 <div class="shots">
 <figure><div class="screen"><img src="images/fx-lfo.png" alt="LFO: a sine wave, TARGET MS2000 CC74, RATE 1 BAR, SHAPE SINE, DEPTH +50" width="804" height="420" loading="lazy"></div><figcaption>An LFO, once a bar</figcaption></figure>
 <figure><div class="screen"><img src="images/fx-env-target.png" alt="ENV page 2: the envelope, TARGET FX2 ECHO DECAY, SUSTAIN, RELEASE, CENTER" width="804" height="420" loading="lazy"></div><figcaption>An ENV's second page: its TARGET is an Echo's DECAY</figcaption></figure>
@@ -338,15 +404,24 @@
 <div class="shots"><figure><div class="screen"><img src="images/learn-routes.png" alt="ROUTES grid: MINILOG to NTS-1 under the cursor, MINILOG to the SP and NTS-1 to MINILOG lit" width="804" height="420" loading="lazy"></div><figcaption>MINILOG plays the NTS-1 and the SP</figcaption></figure></div>
 <p>Light several cells in a row to send one synth to several. A synth with no routes plays the SP as normal. Once it has a route, the SP only hears it if the <b>SP</b> cell is lit too. An input only device's column is blank.</p>
 <h3>What a route passes</h3>
-<p>Four switches: <b>NOTES</b>, <b>CC</b>, <b>BEND</b> and <b>PRES</b> (aftertouch). Turn <kbd>VALUE</kbd> to pick, press to switch. A new route passes notes only, so a stray mod wheel doesn't reach anything. Switch everything off and the route goes off. <kbd>MARK</kbd> opens the route's <a href="#ccmap">CC MAP</a>.</p>
+<p>Four switches: <b>NOTES</b>, <b>CC</b>, <b>BEND</b> and <b>PRES</b> (aftertouch). Turn <kbd>VALUE</kbd> to pick, press to switch. A new route to a device passes notes only, so a stray mod wheel doesn't reach anything. A new route to the SP starts with CC on as well, so a controller on that channel still moves the SP's bus effects (CC 16&ndash;18 and 80&ndash;82); with CC off, the SP gets none of that device's CCs. Switch everything off and the route goes off. <kbd>MARK</kbd> opens the route's <a href="#ccmap">CC MAP</a>.</p>
 <div class="shots"><figure><div class="screen"><img src="images/learn-route.png" alt="Route MINILOG to NTS-1 with CC and BEND on" width="804" height="420" loading="lazy"></div><figcaption>NOTES picked; CC and BEND on</figcaption></figure></div>
-<h3>Notes to the SP</h3>
-<p>Notes routed to the <b>SP</b> play the track DOOM OS is on (turn <kbd>VALUE</kbd> on DOOM's page to pick another).</p>
+<h3 id="tosp">Notes to the SP</h3>
+<p>Notes routed to the <b>SP</b> play the track DOOM OS is on (turn <kbd>VALUE</kbd> on DOOM's page to pick another), unless the route has <a href="#trackch">TRACKS</a> set to send them elsewhere.</p>
 <ul>
-<li><b>A sample track</b> (a sample or a DOOM OS instrument): the pad plays, pitched like the SP's own keyboard. The SP only takes notes C2 to C4 (36 to 60), so notes outside that are moved by octaves to fit. If the track has <a href="#fx">MIDI FX</a>, they play too.</li>
-<li><b>A MIDI Instrument or GHOST track:</b> the note goes to that track's synth as played, through the track's <a href="#fx">MIDI FX</a>. Your keyboard plays whichever synth the current track plays.</li>
-<li>While DOOM OS is recording or rehearsing, the note is recorded on that track, at the pitch and velocity you played, with the length you held it.</li>
+<li><b>A sample track</b> (a sample or a DOOM OS instrument): the pad plays, pitched like the SP's own keyboard, from C2 up to F#4, the highest the SP can pitch a sample. Notes outside that are moved by octaves to fit. If the track has MIDI FX, they play too.</li>
+<li><b>A MIDI Instrument's track</b> (an outside synth or a built-in one): the note goes to that track's synth as played, through the track's <a href="#fx">MIDI FX</a>. Your keyboard plays whichever synth the current track plays.</li>
+<li>While DOOM OS is recording or rehearsing, the note is recorded on that track at the pitch and velocity you played, with the length you held it. On a MIDI Instrument's track that is the whole MIDI range.</li>
 </ul>
+<h3 id="trackch">Tracks by channel</h3>
+<p>A route to the SP can send each MIDI channel to its own track, whatever track DOOM OS is on. A sequencer such as a HAPAX or a Pyramid can then play a different track on each channel, and two keyboards can each keep their own track.</p>
+<ol class="steps">
+<li>For a sequencer that sends on several channels, turn its device's channel in DEVICES (<kbd>CTRL 3</kbd>) past 16 to <b>ALL</b>. A device on ALL takes every channel. A keyboard on one channel stays on that channel.</li>
+<li>In ROUTES, make a route from it to the SP and open it. Turn <kbd>VALUE</kbd> along NOTES, CC, BEND and PRES, then down to <b>TRACKS</b>, and press it.</li>
+<li>Press <kbd>VALUE</kbd> on <b>+ ADD</b> for a link. <kbd>CTRL 1</kbd> sets its channel and <kbd>CTRL 3</kbd> its track. Add a second link with the same channel and that channel plays both tracks.</li>
+<li><b>OTHER CH</b> says what channels with no link do: FOLLOW (the track DOOM OS is on), OFF, or SP PADS.</li>
+</ol>
+<p><b>SP PADS</b> is for drum sequencers. Turn a link's <kbd>CTRL 3</kbd> past the last track to SP PADS and that channel's notes reach the SP's pads by note number, so a kick, a snare and hats on one channel each hit their own pad.</p>
 <h3 id="pause">Pausing the routes</h3>
 <p>Hold <kbd>SHIFT</kbd> + <kbd>REMAIN</kbd> for about a second and a half and the routes pause: nothing coming in from a device with a route goes anywhere, not even to the SP's pads. (A device with no routes plays the SP as normal, paused or not.) The screen shows <b>ROUTES PAUSED</b>. Hold it again for <b>ROUTES ON</b>. A short press still opens the MIDI SETTINGS menu.</p>
 <p>Use it when a synth that plays the SP should play only itself for a while, such as when its own sequencer runs. The routes come back by themselves when you load another project or open ROUTES.</p>
@@ -362,7 +437,7 @@
 <li><kbd>SHIFT</kbd> + <kbd>DEL</kbd> removes the mapping under the cursor. <b>CLEAR ALL</b>, under + ADD, removes them all after asking.</li>
 <li>Turn <kbd>VALUE</kbd> to move between rows.</li>
 </ul>
-<p>One dial can drive several controls: add a mapping for each. Once a route has mappings, <b>CC</b> on the route screen switches them on and off without losing them. There is room for 64 mappings in all.</p>
+<p>One dial can drive several controls: add a mapping for each. Once a route has mappings, <b>CC</b> on the route screen switches them on and off without losing them. There is room for 256 mappings in a project.</p>
 <div class="shots">
 <figure><div class="screen"><img src="images/ccmap-synth.png" alt="CC MAP MINILOG to NTS-1: CUTOFF to CUTOFF full, RESO to RESO 20-90, LFO RT to SWP RT 127-0" width="804" height="420" loading="lazy"></div><figcaption>One synth's dials on another, one of them backwards</figcaption></figure>
 <figure><div class="screen"><img src="images/ccmap-range.png" alt="CC MAP with the cursor on RESO and the range help line" width="804" height="420" loading="lazy"></div><figcaption>CTRL 3 and SHIFT + CTRL 3 set the range</figcaption></figure>
@@ -371,9 +446,11 @@
 <p>On a route to the SP, a mapping's TO is a setting of a track in the pattern on screen, T1 to T16. Press <kbd>VALUE</kbd> on the mapping to pick it: the track, then the setting.</p>
 <div class="tbl"><table>
 <tr><th>Setting</th><th>Reads</th><th>How it moves</th></tr>
-<tr><td>Mixer: LEVEL, PAN, BUS, MUTE, SOLO</td><td><code>T1 LEVEL</code></td><td>At once. MUTE and SOLO switch on from the middle of the dial up.</td></tr>
+<tr><td>Mixer: LEVEL, PAN, BUS, MUTE, SOLO</td><td><code>T1 LEVEL</code></td><td>LEVEL, PAN and BUS pick up: the dial waits until it reaches the value the mixer has, then takes over (unless PICKUP is OFF). MUTE and SOLO switch on from the middle of the dial up.</td></tr>
 <tr><td>A MIDI FX setting, FX1 to FX6</td><td><code>T3 FX3 DEPTH</code></td><td>Picks up like a CTRL dial (unless PICKUP is OFF). Recorded when MIDI FX recording is on. Reads <code>--</code> if the slot now holds another effect.</td></tr>
-<tr><td>EQ: LO, MID, HI × GAIN, FREQ, Q</td><td><code>T2 EQ LO GAIN</code></td><td>At once, the same as DOOM OS's EQ screen.</td></tr>
+<tr><td>EQ: LO, MID, HI × GAIN, FREQ, Q</td><td><code>T2 EQ LO GAIN</code></td><td>Picks up, then moves the same as DOOM OS's EQ screen.</td></tr>
+<tr><td>SENDS: SEND BUS 1, SEND BUS 2, SEND MASTER</td><td><code>T4 SEND BUS 1</code></td><td>Picks up. A built-in synth's track sets the synth's sends. See <a href="#sends">SENDS</a>.</td></tr>
+<tr><td>ALL SENDS B1, B2, B3</td><td><code>ALL SENDS B1</code></td><td>The master level of each send across every track.</td></tr>
 </table></div>
 <p>The range is shown in the setting's own units where it has them: dB, Hz or K for the EQ, a MIDI FX setting's own values.</p>
 <div class="shots">
@@ -384,26 +461,78 @@
 <p>DOOM OS has eight EQs to share between pads. When all eight are in use, a mapping can't switch on a ninth pad's EQ, as on DOOM OS's own EQ screen.</p>
 <p>Routes, mappings and ranges are saved with the project as you go.</p>
 
-<h2 id="ghost">GHOST</h2>
-<p>There is a small synth inside the SP. It's called GHOST. It plays through DOOM OS's mixer like a pad, and you play it the way you play any other synth: from MIDI Instruments, patterns, MIDI Controls, MIDI FX and routes.</p>
-<h3>Waking it</h3>
+<h2 id="sends">SENDS and ROUTING</h2>
+<p>On the SP a pad plays into one place: no bus, BUS 1 or BUS 2. SENDS adds three sends to every track, like the aux sends on a mixing desk: a copy of the track into BUS 1, into BUS 2 and into the master effects, on top of where it already plays. A dry drum track can send a little to a reverb on BUS 2 while a synth on BUS 1 feeds it too.</p>
+<h3>SENDS</h3>
 <ul>
-<li>On DOOM OS's page, press <kbd>ROLL</kbd> + <kbd>REVERSE</kbd>. GHOST wakes up and becomes a device, device 7 if that is free.</li>
-<li>Press <kbd>ROLL</kbd> + <kbd>REVERSE</kbd> again to let it rest. While it rests it makes no sound, and <kbd>ROLL</kbd> + <kbd>FX</kbd> does what it does on the SP.</li>
-<li>GHOST is awake or resting <b>per project</b>, and the SP remembers it after a restart.</li>
+<li><kbd>HOLD</kbd> on DOOM OS's mixer opens SENDS for the current track. <kbd>ROLL</kbd> + <kbd>HOLD</kbd> opens it from anywhere in DOOM OS. <kbd>HOLD</kbd> again or <kbd>EXIT</kbd> goes back.</li>
+<li>Each track is a column, six at a time, with its three sends as small dials: B1 on top, then B2 and B3. B3 goes into the master effects, which start at BUS 3. The lit track's values are underneath. A muted track's name is struck through.</li>
+<li>Turn <kbd>VALUE</kbd> to move along the tracks. DOOM OS's mixer moves with it, so SOLO and MUTE act on the track SENDS is on.</li>
+<li><kbd>CTRL 1</kbd>, <kbd>CTRL 2</kbd> and <kbd>CTRL 3</kbd> set the track's B1, B2 and B3. The dials pick up and catch as on the other MIDI screens.</li>
+<li>The last column is <b>ALL</b>: a master level for each send across every track, like an effect return. At 0, every send to that effect stops and the tracks' own sound stays as it was.</li>
+<li><kbd>MARK</kbd> + <kbd>REC</kbd> records the dials into the pattern (see <a href="#auto">Recording dial moves</a>), so a send thrown on one hit plays every loop. <kbd>DEL</kbd> + a dial clears its moves.</li>
+<li>A built-in synth has sends too: a GHOST, WRAITH or HAAR track's column sets that synth's.</li>
 </ul>
-<h3>Playing it</h3>
+<div class="shots"><figure><div class="screen"><img src="images/sends.png" alt="SENDS: a column of three small dials for each track, C6 lit, and ALL at the right" width="804" height="420" loading="lazy"></div><figcaption>SENDS: a column a track, ALL at the right</figcaption></figure></div>
+<p>A send follows the track's own level. A muted track sends nothing.</p>
+<h3 id="mst">B3 on a track with no bus</h3>
+<p>With the SP's Dry Routing set to BUS3 (UTILITY &gt; EFX SET &gt; OTHER), a track on no bus already plays through the master effects. A copy on top would only make it louder, so there B3 sets how much of the track goes through them: 127, where it starts, is all of it, as on a stock SP; lower lets the rest go past; 0 is none. On a bus, or with Dry Routing on DRY, B3 is a send like the other two.</p>
+<h3 id="routing">ROUTING</h3>
+<p><kbd>RECORD SETTING</kbd> on SENDS opens ROUTING, which draws how the four buses are chained. <kbd>RECORD SETTING</kbd> again goes back. <kbd>ROLL</kbd> + <kbd>RECORD SETTING</kbd> opens ROUTING by itself from anywhere in DOOM OS; <kbd>EXIT</kbd> shuts it.</p>
+<div class="tbl"><table>
+<tr><th>Layout</th><th>What it does</th></tr>
+<tr><td>TYPE A</td><td>BUS 1 into BUS 2, then the master effects (BUS 3 and BUS 4). The SP's own Routing A.</td></tr>
+<tr><td>TYPE B</td><td>BUS 1 and BUS 2 side by side, then the master effects. The SP's own Routing B.</td></tr>
+<tr><td>TYPE A + SKIP, TYPE B + SKIP</td><td>BUS 1 and BUS 2 go past the master effects; their own effects still work. Only the tracks' B3 sends go into the master effects, so B3 becomes a per-track send into them. In TYPE B + SKIP the B3 sends go through BUS 3 only.</td></tr>
+<tr><td>TYPE A NO BUS 4</td><td>TYPE A with BUS 4 passed by, so its effect isn't heard.</td></tr>
+</table></div>
 <ul>
-<li><b>Tracks:</b> make a <a href="#tracks">MIDI Instrument</a> and pick GHOST on its MIDI INSTRUMENT page.</li>
-<li><b>Dials:</b> set CTRLs to GHOST in <a href="#edit">MIDI Controls</a>. GHOST's controls use the Minilogue's CC numbers.</li>
-<li><b>Other synths:</b> <a href="#routes">route</a> a synth or keyboard to GHOST.</li>
-<li><b>MIDI FX</b> work on GHOST tracks too.</li>
+<li>Turn <kbd>VALUE</kbd> to look at each layout and press it to set the one shown. <b>ON</b> marks the one in force.</li>
+<li><kbd>CTRL 3</kbd> sends the SP's input (line, mic or USB) to DRY or into BUS 1 to BUS 4, or leaves it as the SP has it. It is drawn as its own line: IN FX, then its bus.</li>
+<li><kbd>MARK</kbd> steps a lit box round the buses and IN FX. While the page is up, the SP's effect keys act on the lit one, and <kbd>REMAIN</kbd> brings up its effect on the SP's own screen, to change it or play its dials. When the page shuts, the SP's own choice of bus comes back.</li>
 </ul>
-<p>GHOST's device has a padlock: its name and CC names are fixed.</p>
-<h3>Mixer and EQ</h3>
-<p>GHOST takes its LEVEL, PAN and BUS from DOOM OS's mixer, and its EQ from DOOM OS's EQ, like a sample track. GHOST is one synth, so all GHOST tracks share them: change one GHOST track and the others follow. SETUP's BUS is the same setting. SETUP's LEVEL is GHOST's own level, with the mixer's on top.</p>
-<h3>Its screens</h3>
-<p><kbd>ROLL</kbd> + <kbd>FX1</kbd>..<kbd>FX6</kbd> opens a bank of settings. The oscilloscope fills the top of the screen and shows what GHOST is playing: the wave swells and fades with the envelope and shrinks as you turn LEVEL down. The bank's name and the page number sit in its corners, and the three settings are below it, each with a small dial. When a screen opens or turns over, the keys that work on it show over the bottom of the scope for a few seconds.</p>
+<div class="shots"><figure><div class="screen"><img src="images/routing.png" alt="ROUTING: TYPE A, BUS 1 to BUS 4 in a row with BUS 1 lit, and IN FX into the SP below" width="804" height="420" loading="lazy"></div><figcaption>ROUTING: TYPE A, with the input left as the SP has it</figcaption></figure></div>
+<p>The send levels, the layout and the input's bus are saved with the project, the same in every pattern. For a pattern that needs a different send, record the dial's move into it. They apply inside DOOM OS; on the SP's own screens outside it, the SP's Routing setting is back.</p>
+<h3 id="master-fx">Master effects per project</h3>
+<p>On a stock SP the effects on <b>BUS 3</b> and <b>BUS 4</b> are one setting for every project: change one and it has changed everywhere. With MIDI Conductor each project keeps its own. Set them as usual: in UTILITY &gt; EFX SET, or with an effect key from ROUTING. The effect on each of the two buses and its six dial values are saved with the project and come back when you load it. A project you open for the first time starts from what the SP has at that moment.</p>
+
+<h2 id="synths">The built-in synths</h2>
+<span id="ghost"></span>
+<p>There are three synths inside the SP. They play through DOOM OS's mixer like a pad, and you play them the way you play any other synth: from MIDI Instruments, patterns, MIDI Performance Banks, MIDI FX and routes.</p>
+<div class="tbl"><table>
+<tr><th>Synth</th><th>What it is</th><th>Voices</th></tr>
+<tr><td><b>GHOST</b></td><td>A two-oscillator analogue-style synth with a filter, two envelopes and an LFO.</td><td>Up to 6</td></tr>
+<tr><td><b>WRAITH</b></td><td>Mutable Instruments' Plaits: 24 sound engines behind one set of dials, with GHOST's filter, envelopes and LFO.</td><td>1</td></tr>
+<tr><td><b>HAAR</b></td><td>A granular synth: it plays a cloud of small grains cut from one of your pads' samples, at the notes you play, in stereo.</td><td>Up to 6, with 32 grains</td></tr>
+</table></div>
+<h3>Getting one</h3>
+<ol class="steps">
+<li><kbd>SHIFT</kbd> + <kbd>REMAIN</kbd>, open DEVICES, pick a free device and turn its channel (<kbd>CTRL 3</kbd>) past 16 and past ALL to <b>GHOST</b>, <b>WRAITH</b> or <b>HAAR</b>. The device takes the synth's name.</li>
+<li>Make a <a href="#tracks">MIDI Instrument</a> on that device in DOOM OS's instrument picker, and play it.</li>
+<li><kbd>ROLL</kbd> + <kbd>FX1</kbd> to <kbd>FX6</kbd> opens the synth's settings.</li>
+</ol>
+<p>Nothing needs waking: a synth is there as soon as a device is on it. Its device has a padlock: the name and CC names are fixed, and CTRLs, STEPS, LFOs and the CC MAP offer its settings by name. A device turned to a synth and back keeps the name and CC names it had.</p>
+<p>The settings screens show one synth at a time. <kbd>ROLL</kbd> + <kbd>REVERSE</kbd> moves them to the next synth that has a device, and <kbd>ROLL</kbd> + <kbd>REVERSE</kbd> + pad 1, 2 or 3 goes straight to GHOST, WRAITH or HAAR.</p>
+<h3>Playing them</h3>
+<ul>
+<li><b>Tracks:</b> each MIDI Instrument on a synth's device is a track that plays it. A synth is one instrument, so all its tracks share its sound.</li>
+<li><b>Dials:</b> set CTRLs to the synth's device in <a href="#midi">MIDI Performance Banks</a>, or use its own screens.</li>
+<li><b>Other synths:</b> <a href="#routes">route</a> a keyboard to the synth's device.</li>
+<li><b>MIDI FX</b> work on its tracks, and STEPS, LFO and ENV can move its settings.</li>
+</ul>
+<h3>Mixer, EQ and sends</h3>
+<p>A synth takes its LEVEL, PAN and BUS from DOOM OS's mixer, its EQ from DOOM OS's EQ, and its sends from <a href="#sends">SENDS</a>, like a sample track. All of a synth's tracks share them: change one and the others follow. The mixer's meter shows the synth's level. SETUP's LEVEL is the synth's own level, with the mixer's on top.</p>
+<h3>The screens</h3>
+<p><kbd>ROLL</kbd> + <kbd>FX1</kbd>..<kbd>FX6</kbd> opens a bank of settings. The top of the screen shows what the synth is playing: an oscilloscope on GHOST and WRAITH, the sample and its grains on HAAR. The bank's name and the page number sit in its corners, and the three settings are below it, each with a small dial. When a screen opens or turns over, the keys that work on it show over the bottom of the picture for a few seconds.</p>
+<ul>
+<li><b>CTRL 1 to CTRL 3</b> set the three settings on screen. A dial that is not on its setting waits until it reaches it (see <a href="#catch">Pickup and catch</a>); hold <kbd>MARK</kbd> and turn to catch it.</li>
+<li><kbd>VALUE</kbd> turns the page. <kbd>ROLL</kbd> + the same FX key does too.</li>
+<li><kbd>RECORD SETTING</kbd> opens the synth's menu: SETUP and its programs.</li>
+<li><kbd>MARK</kbd> + <kbd>REC</kbd> records dial moves, as on MIDI Performance Banks; <kbd>ROLL</kbd> + <kbd>DEL</kbd> + <kbd>FX1</kbd>..<kbd>FX6</kbd> clears a bank's.</li>
+<li><kbd>EXIT</kbd> goes back to DOOM OS.</li>
+</ul>
+<div class="shots"><figure><div class="screen"><img src="images/ghost-rec.png" alt="GHOST FILTER while recording, CUTOFF turned, an A beside it" width="804" height="420" loading="lazy"></div><figcaption>Recording CUTOFF</figcaption></figure></div>
+<h3 id="ghostsynth">GHOST</h3>
 <div class="tbl"><table>
 <tr><th>Bank</th><th>Page 1/2</th><th>Page 2/2</th></tr>
 <tr><td><kbd>FX1</kbd> VCO 1</td><td>WAVE, OCTAVE, SHAPE</td><td>PITCH, LEVEL, NOISE</td></tr>
@@ -413,24 +542,64 @@
 <tr><td><kbd>FX5</kbd> EG</td><td>ATTACK, DECAY, SUSTAIN</td><td>RELEASE, PTCH EG, XMOD</td></tr>
 <tr><td><kbd>FX6</kbd> LFO</td><td>WAVE, RATE, INT</td><td>TARGET (FILT, SHAPE, PITCH), EG MOD</td></tr>
 </table></div>
-<ul>
-<li><b>CTRL 1</b> to <b>CTRL 3</b> set the three settings on screen. A dial that is not on its setting waits until it reaches it (see <a href="#catch">Pickup and catch</a>); hold <kbd>MARK</kbd> and turn to catch it.</li>
-<li><kbd>VALUE</kbd> flips between page 1/2 and 2/2. <kbd>ROLL</kbd> + the same FX key does too.</li>
-<li><kbd>RECORD SETTING</kbd> opens the GHOST MENU: <b>SETUP</b> (GHOST's LEVEL, its BUS: DRY, BUS 1 or BUS 2, and VOICES, 1 to 4) and its programs.</li>
-<li><kbd>MARK</kbd> + <kbd>REC</kbd> records dial moves, as on MIDI Controls; <kbd>ROLL</kbd> + <kbd>DEL</kbd> + <kbd>FX1</kbd>..<kbd>FX6</kbd> clears a bank's.</li>
-<li><kbd>EXIT</kbd> goes back to DOOM OS.</li>
-</ul>
-<p>VCO 2 starts silent: turn up its <b>LEVEL</b> on page 2/2 to hear it.</p>
+<p>VCO 2 starts silent: turn up its LEVEL on page 2/2 to hear it. GHOST's settings use the Minilogue's CC numbers.</p>
 <div class="shots"><figure><div class="screen"><img src="images/ghost-vco1.png" alt="GHOST VCO 1, page 1/2: WAVE, OCTAVE, SHAPE, with the key legend over the bottom of the scope" width="804" height="420" loading="lazy"></div><figcaption>VCO 1, just opened: the keys show for a few seconds</figcaption></figure><figure><div class="screen"><img src="images/ghost-filter.png" alt="GHOST FILTER: CUTOFF, RESO, EG INT" width="804" height="420" loading="lazy"></div><figcaption>FILTER, with CUTOFF turned</figcaption></figure></div>
-<div class="shots"><figure><div class="screen"><img src="images/ghost-setup.png" alt="GHOST SETUP: LEVEL 100, BUS 1, VOICES 4" width="804" height="420" loading="lazy"></div><figcaption>SETUP</figcaption></figure><figure><div class="screen"><img src="images/ghost-rec.png" alt="GHOST FILTER while recording, CUTOFF turned, an A beside it" width="804" height="420" loading="lazy"></div><figcaption>Recording CUTOFF</figcaption></figure></div>
-<h3>Programs</h3>
-<p><kbd>RECORD SETTING</kbd> on a GHOST screen opens the GHOST MENU: SETUP, then the programs. Turn <kbd>VALUE</kbd> to pick, press it to open; <kbd>EXIT</kbd> goes back.</p>
+<h3 id="wraith">WRAITH</h3>
+<p>WRAITH is Plaits, Mutable Instruments' macro-oscillator. MODEL picks one of 24 engines, and HARM, TIMBRE and MORPH mean something different in each: turn MODEL to hear them. AUX mixes in Plaits' second output.</p>
+<div class="tbl"><table>
+<tr><th>Bank</th><th>Page 1/2</th><th>Page 2/2</th></tr>
+<tr><td><kbd>FX1</kbd> WRAITH</td><td>MODEL, OCTAVE, HARM</td><td>PITCH, LEVEL, GLIDE (slides each note from the one before)</td></tr>
+<tr><td><kbd>FX2</kbd> WRAITH 2</td><td>TIMBRE, MORPH, AUX</td><td>TIMB EG, MRPH EG, HARM EG (how far the EG moves each)</td></tr>
+<tr><td><kbd>FX3</kbd> FILTER</td><td>CUTOFF, RESO, EG INT</td><td>TYPE, KEY TRK, VEL TRK</td></tr>
+<tr><td><kbd>FX4</kbd> AMP EG</td><td>ATTACK, DECAY, SUSTAIN</td><td>RELEASE, EG VEL (soft notes move the EG less)</td></tr>
+<tr><td><kbd>FX5</kbd> EG</td><td>ATTACK, DECAY, SUSTAIN</td><td>RELEASE, PTCH EG, AUX EG (crossfades Plaits' two outputs)</td></tr>
+<tr><td><kbd>FX6</kbd> LFO</td><td>WAVE, RATE, INT</td><td>TARGET, EG MOD</td></tr>
+</table></div>
+<p>The engines, in MODEL's order: VA, WSHAP, FM, FORMT, ADD, WTBL, CHORD, SPEAK, SWARM, NOISE, PARTI, STRNG, MODAL, KICK, SNARE, HIHAT, VAVCF, PHDST, 6OP-A, 6OP-B, 6OP-C, TERRN, STMCH and CHIP.</p>
+<div class="shots"><figure><div class="screen"><img src="images/wraith-1.png" alt="WRAITH bank 1, page 1 of 2: MODEL VA, OCTAVE, HARM under the scope" width="804" height="420" loading="lazy"></div><figcaption>WRAITH: MODEL, OCTAVE, HARM</figcaption></figure><figure><div class="screen"><img src="images/wraith-2.png" alt="WRAITH 2, page 1 of 2: TIMBRE, MORPH, AUX" width="804" height="420" loading="lazy"></div><figcaption>WRAITH 2: TIMBRE, MORPH, AUX</figcaption></figure></div>
+<p>WRAITH plays one note at a time, and it is the heaviest of the three. Its SETUP has <b>QUALITY</b> in VOICES' place: <b>FULL</b>, or <b>ECO</b>, which takes about a quarter less of the processor. Try ECO if the screens slow down with all three synths playing.</p>
+<h3 id="haar">HAAR</h3>
+<p>HAAR plays grains: short slices of a sample, many at once, each starting somewhere near a point you choose. Hold a note and the sample becomes a texture you can move through, stretch and scatter.</p>
+<p><b>Its source.</b> HAAR needs a sample from one of the project's pads.</p>
+<ol class="steps">
+<li>With the settings on HAAR, press <kbd>RECORD SETTING</kbd> and open <b>SOURCE</b>. The menu starts there while HAAR has no sample.</li>
+<li>Press <kbd>VALUE</kbd> for <b>PICK SOURCE</b>. The pads light: the ones that hold a sample glow, HAAR's source now is blue.</li>
+<li>Hit the pad whose sample you want. It plays, so you can hear it, and turns white. Change bank for another bank's pads.</li>
+<li>Press <kbd>VALUE</kbd> again to load it, or <kbd>EXIT</kbd> to leave the source as it was.</li>
+</ol>
+<div class="shots"><figure><div class="screen"><img src="images/haar-pick.png" alt="HAAR SOURCE with the PICK SOURCE popup: NOW PAD A5, PAD A5" width="804" height="420" loading="lazy"></div><figcaption>PICK SOURCE</figcaption></figure><figure><div class="screen"><img src="images/haar-source.png" alt="HAAR SOURCE: the sample with START, TUNE and LEVEL" width="804" height="420" loading="lazy"></div><figcaption>SOURCE: the sample, START, TUNE, LEVEL</figcaption></figure></div>
+<p>HAAR holds four seconds of the sample. On SOURCE, START moves that window along a longer sample, TUNE tunes it and LEVEL sets its level; turning <kbd>VALUE</kbd> zooms the picture in around the read point. The middle of the keyboard (note 60) plays the sample at its own pitch. The source belongs to the project and is kept with it.</p>
+<div class="tbl"><table>
+<tr><th>Bank</th><th>Page 1</th><th>Page 2 (and 3)</th></tr>
+<tr><td><kbd>FX1</kbd> GRAIN</td><td>POSITN (where in the sample the grains start), SIZE, DENSITY</td><td>PITCH, SPRAY (how far grains stray from POSITN), SCAN (moves the read point through the sample by itself, forwards or backwards)</td></tr>
+<tr><td><kbd>FX2</kbd> HAAR</td><td>TEXTURE (each grain's fade), SPREAD (stereo), REVERSE (how many grains play backwards)</td><td>GRAINS (how many play at once, up to 32), SCATTER (some grains play a fifth or an octave up), DETUNE. Page 3 has DIFFUSE (smears the grains into a wash) and DRY (the sample itself under each note: 0 is all grains, 127 all sample).</td></tr>
+<tr><td><kbd>FX3</kbd> FILTER</td><td>CUTOFF, RESO, EG INT</td><td>TYPE, KEY TRK, VEL TRK</td></tr>
+<tr><td><kbd>FX4</kbd> AMP EG</td><td>ATTACK, DECAY, SUSTAIN</td><td>RELEASE, EG VEL</td></tr>
+<tr><td><kbd>FX5</kbd> EG</td><td>ATTACK, DECAY, SUSTAIN</td><td>RELEASE</td></tr>
+<tr><td><kbd>FX6</kbd> LFO</td><td>WAVE, RATE, INT</td><td>TARGET (FILT, POS, PITCH), EG MOD</td></tr>
+</table></div>
+<div class="shots"><figure><div class="screen"><img src="images/haar-grain.png" alt="HAAR GRAIN, page 1 of 2: the sample with POSITN, SIZE and DENSITY" width="804" height="420" loading="lazy"></div><figcaption>GRAIN: the sample and where the grains read it</figcaption></figure><figure><div class="screen"><img src="images/haar-cloud.png" alt="HAAR bank, page 1 of 3: grains as puffs between L and R, with TEXTURE, SPREAD and REVERSE" width="804" height="420" loading="lazy"></div><figcaption>The HAAR bank: each grain a puff of mist</figcaption></figure></div>
 <ul>
-<li><b>LOAD PROGRAM</b>: 20 factory sounds, then your own. Each plays as you turn onto it. Press <kbd>VALUE</kbd> to keep it; <kbd>EXIT</kbd> puts your sound back.</li>
-<li><b>SAVE PROGRAM</b>: 16 slots, U01 to U16. Name it with <kbd>VALUE</kbd> (letter) and <b>CTRL 1</b> (cursor), then <kbd>MARK</kbd> to save. A slot in use asks first. A program keeps the dials and VOICES, not LEVEL or BUS.</li>
-<li><b>PERSIST PATCH CHANGES</b>: the sound GHOST starts with after power-on.</li>
+<li>GRAIN's screen draws the sample with the grains reading it. The HAAR bank's screen draws each grain as a puff of mist: across is its place in the stereo picture, higher is higher in pitch.</li>
+<li>DENSITY's lower half is note values at the project's tempo; its upper half is free, from 1 to 150 grains a second.</li>
+<li>Each grain fades in, so for a sharp start turn TEXTURE down or SIZE shorter.</li>
 </ul>
-<p>The factory sounds: INIT, BASS, SUB, PAD, SYNC, PLUCK, BRASS, ACID, WOBBLE, STAB, SUPSAW, HOOVER, REESE, ANTHEM, STRINGS, EPIC, FIFTHS, ABYSS, FATBASS and MASSIVE. Programs are the same in every project.</p>
+<h3 id="setup">SETUP</h3>
+<p><kbd>RECORD SETTING</kbd> on a synth's screen opens its menu. SETUP is its first row.</p>
+<ul>
+<li><b>LEVEL:</b> the synth's own level.</li>
+<li><b>VOICES:</b> how many notes GHOST or HAAR plays at once, 1 to 6. On WRAITH this is <b>QUALITY</b> (FULL or ECO).</li>
+<li><b>AUTO SV</b> (AUTO SAVE): ON, where it starts, keeps the synth's sound with the pattern as you change it. OFF, a pattern always comes up on its starting sound, and PERSIST PATCH CHANGES sets that starting sound.</li>
+</ul>
+<div class="shots"><figure><div class="screen"><img src="images/ghost-setup.png" alt="GHOST SETUP: LEVEL 100, VOICES 6, AUTO SV ON" width="804" height="420" loading="lazy"></div><figcaption>GHOST's SETUP</figcaption></figure><figure><div class="screen"><img src="images/wraith-setup.png" alt="WRAITH SETUP: LEVEL 100, QUALITY FULL, AUTO SV ON" width="804" height="420" loading="lazy"></div><figcaption>WRAITH's SETUP: QUALITY</figcaption></figure></div>
+<h3>Programs and the pattern's sound</h3>
+<p>Each pattern of a project keeps its own sound for each synth, HAAR's source included, so a pattern can open the filter or swap the grains' sample. A pattern you haven't changed anything in yet starts with the sound the pattern before it had. Copying a project on the SP copies its synth sounds.</p>
+<ul>
+<li><b>PERSIST PATCH CHANGES:</b> saves the sound as it is now as this pattern's starting sound. You only need it with AUTO SAVE off.</li>
+<li><b>SAVE PROGRAM:</b> 16 slots for each synth, U01 to U16. Name it with <kbd>VALUE</kbd> (letter) and <b>CTRL 1</b> (cursor), then <kbd>MARK</kbd> to save. A slot in use asks first. A program keeps the dials and VOICES, not LEVEL.</li>
+<li><b>LOAD PROGRAM:</b> the factory sounds, then your own. Each plays as you turn onto it. Press <kbd>VALUE</kbd> to keep it; <kbd>EXIT</kbd> puts your sound back.</li>
+</ul>
+<p>GHOST's factory sounds: INIT, BASS, SUB, PAD, SYNC, PLUCK, BRASS, ACID, WOBBLE, STAB, SUPSAW, HOOVER, REESE, ANTHEM, STRINGS, EPIC, FIFTHS, ABYSS, FATBASS and MASSIVE. WRAITH's: BELLS, PLUCKS, CHORDS and TALKER. HAAR has no factory sounds, as its sound starts from your sample. Programs are the same in every project.</p>
 <div class="shots"><figure><div class="screen"><img src="images/ghost-load.png" alt="LOAD PROGRAM on 04 PAD, 04/20" width="804" height="420" loading="lazy"></div><figcaption>LOAD PROGRAM: each plays as you land on it</figcaption></figure><figure><div class="screen"><img src="images/ghost-name.png" alt="NAME PROGRAM, U01" width="804" height="420" loading="lazy"></div><figcaption>Naming a program</figcaption></figure></div>
 
 <h2 id="projects">Projects</h2>
@@ -438,13 +607,16 @@
 <ul>
 <li>devices: channels, names, INPUT ONLY, RAW CCS and CC names;</li>
 <li>MIDI Instruments and which synth each plays;</li>
-<li>MIDI Controls' CTRL assignments and recorded moves;</li>
-<li>routes, CC MAP mappings and ranges;</li>
-<li>MIDI FX chains and their recorded moves;</li>
-<li>whether GHOST is awake.</li>
+<li>MIDI Performance Banks' CTRL assignments and recorded moves;</li>
+<li>routes, their TRACKS, CC MAP mappings and ranges;</li>
+<li>MIDI FX chains, CIRCLE's key and progressions, and their recorded moves;</li>
+<li>SENDS, the ROUTING layout and the input's bus;</li>
+<li>each built-in synth's sound, and HAAR's source.</li>
 </ul>
-<p>Everything is saved on the SP a moment after you change it. Delete a project and its MIDI setup goes with it. A new project starts empty: no devices named, no channels, no routes. To carry devices from one project to another, <a href="#devfiles">export</a> them and import them in the new one.</p>
-<p>The <a href="#mcset">MIDI Conductor settings</a> and GHOST's programs are the same in every project.</p>
+<p><b>Each pattern has its own.</b> Inside a project, the MIDI FX chains and their settings and the built-in synths' sounds belong to the pattern, like its recorded moves, programs and key. Change one in pattern A1 and A2 stays as it was. The first time you go to a pattern it takes over what the pattern before it had, and from there it is its own. Projects made before 0.7.5 play as they did: every pattern starts from the project's one setup. Devices, routes, the SENDS levels, the ROUTING layout and the CTRL assignments stay the same across the project.</p>
+<p>Everything is saved on the SP a moment after you change it. Delete a project and its MIDI setup goes with it. A new project starts empty: no devices named, no channels, no routes. To carry devices from one project to another, export them and import them in the new one.</p>
+<p><b>Copying.</b> Copy a project on the SP and its MIDI setup comes with it: a MIDI SETUP FROM PROJECT popup shows, and the MIDI FX and recorded moves arrive over the first few seconds after the copy opens. The SP's <kbd>COPY</kbd> of a pad takes the pad's MIDI FX with it, and EXCHANGE swaps them.</p>
+<p>The MIDI Conductor settings and the synths' programs are the same in every project.</p>
 
 <h2 id="rig">Bigger setups</h2>
 <p>The SP has one MIDI input and one MIDI output. Two small boxes take it from one synth to a whole rig: a <b>thru box</b> to reach more synths, and a <b>merger</b> to play the SP from more than one.</p>
@@ -475,33 +647,38 @@
 <tr><td><kbd>SHIFT</kbd> + <kbd>REMAIN</kbd> held</td><td>Pause the routes, or bring them back</td></tr>
 <tr><td><kbd>PITCH/SPEED</kbd> + <kbd>PATTERN EDIT</kbd></td><td>MIDI CLOCK ALWAYS: start or stop your gear</td></tr>
 <tr><td><kbd>PITCH/SPEED</kbd> + <kbd>PATTERN SELECT</kbd></td><td>MIDI CLOCK ALWAYS: start or stop your gear with the pattern</td></tr>
-<tr><td><kbd>SHIFT</kbd> + <kbd>FX1..FX6</kbd></td><td>MIDI Controls on, bank 1 to 6</td></tr>
+<tr><td><kbd>SHIFT</kbd> + <kbd>FX1..FX6</kbd></td><td>MIDI Performance Banks on, bank 1 to 6</td></tr>
 <tr><td><kbd>PITCH/SPEED</kbd> + <kbd>FX1..FX6</kbd></td><td>MIDI FX: that slot of the current track</td></tr>
 <tr><td><kbd>REVERSE</kbd> held, on a MIDI FX screen</td><td>A look at the chain</td></tr>
 <tr><td><kbd>PITCH/SPEED</kbd> + <kbd>RECORD SETTING</kbd></td><td>MIDI FX: the CHAIN page (move, source, switch, remove)</td></tr>
-<tr><td><kbd>ROLL</kbd> + <kbd>FX1..FX6</kbd></td><td>GHOST's settings, bank 1 to 6</td></tr>
-<tr><td><kbd>ROLL</kbd> + <kbd>REVERSE</kbd></td><td>Wake GHOST in this project, or let it rest</td></tr>
+<tr><td><kbd>ROLL</kbd> + <kbd>FX1..FX6</kbd></td><td>A built-in synth's settings, bank 1 to 6</td></tr>
+<tr><td><kbd>ROLL</kbd> + <kbd>REVERSE</kbd></td><td>The synth settings move to the next built-in synth; with pad 1, 2 or 3: GHOST, WRAITH or HAAR</td></tr>
+<tr><td><kbd>HOLD</kbd> on DOOM OS's mixer, or <kbd>ROLL</kbd> + <kbd>HOLD</kbd> anywhere</td><td>SENDS</td></tr>
+<tr><td><kbd>RECORD SETTING</kbd> on SENDS, or <kbd>ROLL</kbd> + <kbd>RECORD SETTING</kbd> anywhere</td><td>ROUTING</td></tr>
+<tr><td><kbd>PITCH/SPEED</kbd>, tapped, on CIRCLE or STEPS</td><td>Give the effect the pads, or give them back</td></tr>
+<tr><td><kbd>SHIFT</kbd> + <kbd>VALUE</kbd>, on a MIDI FX screen</td><td>The next slot; on the CHAIN page, the next track</td></tr>
 <tr><td><kbd>VALUE</kbd></td><td>Pages; in menus, pick and open</td></tr>
-<tr><td><kbd>RECORD SETTING</kbd></td><td>MIDI Controls: edit CTRLs. GHOST: the GHOST MENU (SETUP, programs)</td></tr>
-<tr><td><kbd>MARK</kbd> held + turn a dial</td><td>Catch (MIDI Controls, GHOST, MIDI FX). Elsewhere <kbd>MARK</kbd> opens: a route's CC MAP, DEVICES' device files</td></tr>
+<tr><td><kbd>RECORD SETTING</kbd></td><td>MIDI Performance Banks: edit CTRLs. A synth: its menu (SETUP, programs, HAAR's SOURCE). LFO, ENV, STEPS: the TARGET. SENDS: ROUTING</td></tr>
+<tr><td><kbd>MARK</kbd> held + turn a dial</td><td>Catch (MIDI Performance Banks, the synths, MIDI FX, SENDS). Elsewhere <kbd>MARK</kbd> opens: a route's CC MAP, DEVICES' device files</td></tr>
 <tr><td><kbd>START/END</kbd></td><td>MIDI FX and the CHAIN page: the slot on or off</td></tr>
-<tr><td><kbd>MARK</kbd> held + <kbd>REC</kbd></td><td>Record dial moves on or off (MIDI Controls, GHOST, MIDI FX)</td></tr>
+<tr><td><kbd>MARK</kbd> held + <kbd>REC</kbd></td><td>Record dial moves on or off (MIDI Performance Banks, the synths, MIDI FX, SENDS)</td></tr>
 <tr><td><kbd>DEL</kbd> + turn a dial</td><td>Clear that dial's moves in this pattern</td></tr>
-<tr><td><kbd>DEL</kbd>, tapped</td><td>MIDI FX: remove the effect. CC NAMES: remove a name</td></tr>
-<tr><td><kbd>SHIFT</kbd> + <kbd>DEL</kbd> + <kbd>FX1..FX6</kbd></td><td>Clear that bank's moves in this pattern (MIDI Controls)</td></tr>
-<tr><td><kbd>ROLL</kbd> + <kbd>DEL</kbd> + <kbd>FX1..FX6</kbd></td><td>Clear that bank's moves in this pattern (GHOST)</td></tr>
-<tr><td><kbd>SHIFT</kbd> + <kbd>DEL</kbd></td><td>CC MAP: remove a mapping</td></tr>
+<tr><td><kbd>DEL</kbd>, tapped</td><td>STEPS and progressions: delete the step. CC NAMES: remove a name</td></tr>
+<tr><td><kbd>SHIFT</kbd> + <kbd>DEL</kbd> + <kbd>FX1..FX6</kbd></td><td>Clear that bank's moves in this pattern (MIDI Performance Banks)</td></tr>
+<tr><td><kbd>ROLL</kbd> + <kbd>DEL</kbd> + <kbd>FX1..FX6</kbd></td><td>Clear that bank's moves in this pattern (a built-in synth)</td></tr>
+<tr><td><kbd>SHIFT</kbd> + <kbd>DEL</kbd></td><td>MIDI FX: remove the effect. CC MAP: remove a mapping</td></tr>
 <tr><td><kbd>EXIT</kbd></td><td>Back one level, or back to the screen you came from</td></tr>
 </table></div>
 <p>DOOM OS's own SHIFT shortcuts that would catch you out are off while our screens are up: holding SHIFT doesn't switch its help mode, and <kbd>SHIFT</kbd> + <kbd>PATTERN SELECT</kbd> doesn't undo.</p>
-<p>A plain FX press is always the SP's own effect. If its screen comes up over MIDI Controls, GHOST or MIDI FX, the dials are the effect's until you press <kbd>EXIT</kbd> or the same FX again.</p>
+<p>A plain FX press is always the SP's own effect. If its screen comes up over MIDI Performance Banks, a synth or MIDI FX, the dials are the effect's until you press <kbd>EXIT</kbd> or the same FX again.</p>
 
 <h2 id="limits">Limits</h2>
 <ul>
 <li>MIDI goes out of the MIDI output only. USB MIDI out isn't supported; routing takes MIDI in from both.</li>
-<li>With MIDI Controls on, the CTRL dials don't move the SP's own effect.</li>
-<li>GHOST plays up to four notes at once, and its screens open from DOOM OS's page only.</li>
-<li>7 devices, 251 CC names, 64 CC MAP mappings, 6 MIDI FX per track.</li>
+<li>With MIDI Performance Banks on, the CTRL dials don't move the SP's own effect.</li>
+<li>GHOST and HAAR play up to six notes at once, WRAITH one. HAAR plays up to 32 grains and holds four seconds of its sample. The synths' screens open from DOOM OS's page only.</li>
+<li>The more that plays at once, the slower the screens: three synths, chords on several sample pads and many sends together are a lot for the SP. WRAITH's QUALITY ECO, fewer notes in a chord, or resampling a part to a pad all help. The sound itself doesn't suffer.</li>
+<li>7 devices, 251 CC names, 256 CC MAP mappings, 6 MIDI FX per track, 8 progressions of 16 chords, and recorded moves for 32 MIDI FX and SENDS settings a pattern.</li>
 <li>MIDI FX at once: 32 notes held with added notes, 96 notes waiting to play, 8 Euclids, 4 Loop Stretch or Time Elastic, 4 Arps, 16 LFOs and ENVs.</li>
 <li>Two devices on one channel look like one synth to the router.</li>
 <li>Routing passes notes, CC, bend and aftertouch. Clock, start/stop and SysEx stay with the SP.</li>
@@ -518,4 +695,5 @@
 <p>Questions, or want to test the next beta? Email <a href="mailto:beta@loopcartographer.com">beta@loopcartographer.com</a>.</p>
 <p>Not affiliated with Roland or the DOOM OS author. This site contains no Roland firmware. SP-404MKII is a trademark of Roland Corporation.</p>
 </div></footer>
+<script src="site.js?v=feae02bb" defer></script>
 </body></html>
