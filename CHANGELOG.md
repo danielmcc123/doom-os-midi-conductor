@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.5.1 (10 December 2026)
+
+### Fixed
+- SENDS now work on DOOM OS's own instruments (WAVE, FM and the rest, and the kits). In 0.7.5 their send dials turned and
+  nothing was sent; samples and the built-in synths were not affected.
+
 ## 0.7.5 (10 December 2026)
 
 Built on **DOOM OS 0.7.4 (build 651C)** for Roland firmware 5.52, like 0.7.4. Two more synths inside the SP, chords in a key
