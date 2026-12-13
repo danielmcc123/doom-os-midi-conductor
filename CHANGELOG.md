@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.7.5.2 (13 December 2026)
+
+### Fixed
+- Samples with MIDI FX no longer carry on after the pattern stops. In 0.7.5 a sample on a pad with MIDI FX could play
+  on after STOP (a loop kept going, GATE-off notes rang out to their end), and the leftover notes used up the SP's
+  voices, so loops and one-shots dropped out. Every sample MIDI FX started is now cut when the pattern stops, as the
+  SP cuts its own.
+- A pad whose MIDI FX are all switched off now plays exactly as a pad with none. Before, the switched-off chain still
+  took the pad's hits.
+- A MIDI Instrument (a device's synth, GHOST, WRAITH or HAAR) now plays from the SP's own screens: hit its pad there
+  and it plays C3, and in the SP's chromatic mode the pads play it as a keyboard. Before, it played only from DOOM OS.
+
+### Changed
+- STOP now stops MIDI FX's notes too: an Echo's repeats that were still to come are dropped and the one sounding ends.
+  Before, the repeats played on after the pattern had stopped. A pad you play by hand while the pattern is stopped
+  still echoes.
+- A route's CC switch now only governs the CCs in its CC MAP. A CC you have not mapped, or any CC while the switch is
+  off, reaches the SP as it would with no route at all. So a controller that shares a channel with a synth keeps
+  moving the SP's bus effects (CC 16–19 and 80–83 on channels 1 to 5). Before, a device with a route kept all of its
+  CCs from the SP unless a route to the SP had CC on.
+
 ## 0.7.5.1 (10 December 2026)
 
 ### Fixed
